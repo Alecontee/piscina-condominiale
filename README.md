@@ -11,8 +11,17 @@ Il sito della piscina del condominio: qualità dell'acqua, orari, meteo, avvisi,
 | Ruolo | Accesso |
 |---|---|
 | Condomino | Solo la Home, più le tessere della propria famiglia |
-| Operatore | Misure e note della manutenzione ordinaria, Ingressi, SOS guasti e avvisi; vede turni, mansioni e condomini senza modificarli |
-| Amministratore | Tutto, compresi turni, mansioni, acquisti, orari, regolamento, elenco condomini, impostazioni e persone invitate |
+| Operatore | Ingressi, Manutenzione (misure dell'acqua e prodotti), Avvisi e guasti; consulta Bagnini (turni e mansioni) e Condomini senza modificarli |
+| Amministratore | Tutto, in più Acquisti, Info piscina (nome, foto, orari, regolamento, contatti) e Impostazioni (persone invitate, regole d'ingresso, limiti dell'acqua) |
+
+## Sezioni del sito
+
+- **Home** – per tutti; ai condomini compare solo questa.
+- **Ogni giorno**: Ingressi, Manutenzione (solo ordinaria), Avvisi e guasti.
+- **Organizzazione**: Bagnini (turni e mansioni), Condomini.
+- **Amministrazione**: Acquisti, Info piscina, Impostazioni.
+
+Sul telefono la barra in basso tiene Home, Ingressi, Manutenzione e Avvisi; il resto è in «Altro». I vecchi indirizzi (`#bacheca`, `#turni`, `#riservata`, `#ordinaria`) portano alla sezione nuova.
 
 Entra solo chi è nell'elenco **Impostazioni → Persone invitate**. L'accesso avviene con un link o un codice ricevuto via email, senza password.
 
