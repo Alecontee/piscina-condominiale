@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piscina Condominiale</title>
 <meta name="description" content="Il sito della piscina del condominio: qualità dell'acqua, orari, meteo e ingressi.">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#17212c">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -947,6 +947,269 @@ nav.tabs i.lg { font-style: normal; }
 @media (min-width: 961px) { .side { overflow-y: auto; } }
 @media (max-width: 600px) { .settimana { width: 100%; justify-content: space-between; } .settimana b { font-size: 1rem; } }
 
+</style>
+<style>
+/* =====================================================================
+   Grigio e blu notte
+   La stessa vasca (piastrelle, corsia, riflessi, T di fine corsia, scritte di profondità),
+   vista con la luce di sera: acqua grigio ardesia, corsia blu notte, niente azzurri accesi.
+   Il colore torna solo dove serve guardare: semaforo, valori fuori limite, avvisi, guasti,
+   la pagina in cui sei. Tutto il resto è grigio caldo-freddo e blu notte.
+   ===================================================================== */
+:root {
+  --bg: #e6eaee; --surface: rgba(255, 255, 255, .9); --surface-2: rgba(245, 247, 249, .94);
+  --fg: #17212c; --muted: #5b6774; --line: rgba(23, 33, 44, .12);
+  --accent: #1b2d42; --accent-2: #46627f; --accent-fg: #ffffff; --accent-soft: rgba(70, 98, 127, .10);
+  --cta: #1b2d42; --cta-2: #2c4561; --cta-fg: #ffffff;
+  --ok: #2b7a56; --ok-soft: #e3efe8; --warn: #9a6400; --warn-soft: #f6ecd8; --bad: #b23b2c; --bad-soft: #f6e2df;
+  --side-bg: #18222e; --side-fg: #d9dfe6; --side-muted: #8793a1; --side-active: #e8ecf0; --side-active-fg: #17212c;
+  --hero-deep: #141d28; --hero-mid: #2a3a4d; --hero-light: #7d93a8;
+  --acqua-1: #d2d9e0; --acqua-2: #edf0f3; --acqua-3: #bcc7d2; --riflesso: rgba(255, 255, 255, .6);
+  --vetro-bordo: rgba(255, 255, 255, .92); --vetro-scuro: rgba(20, 29, 40, .86);
+  --lucido: rgba(255, 255, 255, .6); --caust-op: .45; --ombra-col: 20, 30, 42;
+  --piastrella: #4d6780; --corsia: #1b2d42; --sole: #e3a24a;
+  --fuga: rgba(255, 255, 255, .55); --corsia-fondo: rgba(27, 45, 66, .09); --lampada: transparent;
+  --punto: #5bbfc6;
+  --sem-ok: #2fa86b; --sem-warn: #e0a21a; --sem-bad: #e0493b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319; --surface: rgba(30, 38, 49, .74); --surface-2: rgba(22, 29, 38, .82);
+    --fg: #e4e8ec; --muted: #9aa5b1; --line: rgba(180, 196, 214, .13);
+    --accent: #c8d4e0; --accent-2: #8aa4bf; --accent-fg: #111820; --accent-soft: rgba(138, 164, 191, .12);
+    --cta: #c8d4e0; --cta-2: #dde5ed; --cta-fg: #111820;
+    --ok: #6cc79a; --ok-soft: #15291f; --warn: #e5b65a; --warn-soft: #30260f; --bad: #f08a7d; --bad-soft: #3a1b18;
+    --side-bg: #0a0f14; --side-active: #c8d4e0; --side-active-fg: #111820;
+    --acqua-1: #1a2532; --acqua-2: #111821; --acqua-3: #223244; --riflesso: rgba(160, 190, 220, .14);
+    --vetro-bordo: rgba(180, 200, 222, .16); --vetro-scuro: rgba(12, 17, 23, .88);
+    --lucido: rgba(200, 215, 232, .05); --caust-op: .16; --ombra-col: 0, 4, 10;
+    --fuga: rgba(170, 195, 222, .06); --corsia-fondo: rgba(0, 3, 8, .45); --lampada: rgba(110, 150, 190, .16);
+    --shadow: 0 1px 0 rgba(200, 215, 232, .07) inset, 0 2px 4px rgba(0, 0, 0, .25), 0 18px 36px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1319; --surface: rgba(30, 38, 49, .74); --surface-2: rgba(22, 29, 38, .82);
+  --fg: #e4e8ec; --muted: #9aa5b1; --line: rgba(180, 196, 214, .13);
+  --accent: #c8d4e0; --accent-2: #8aa4bf; --accent-fg: #111820; --accent-soft: rgba(138, 164, 191, .12);
+  --cta: #c8d4e0; --cta-2: #dde5ed; --cta-fg: #111820;
+  --ok: #6cc79a; --ok-soft: #15291f; --warn: #e5b65a; --warn-soft: #30260f; --bad: #f08a7d; --bad-soft: #3a1b18;
+  --side-bg: #0a0f14; --side-active: #c8d4e0; --side-active-fg: #111820;
+  --acqua-1: #1a2532; --acqua-2: #111821; --acqua-3: #223244; --riflesso: rgba(160, 190, 220, .14);
+  --vetro-bordo: rgba(180, 200, 222, .16); --vetro-scuro: rgba(12, 17, 23, .88);
+  --lucido: rgba(200, 215, 232, .05); --caust-op: .16; --ombra-col: 0, 4, 10;
+  --fuga: rgba(170, 195, 222, .06); --corsia-fondo: rgba(0, 3, 8, .45); --lampada: rgba(110, 150, 190, .16);
+  --shadow: 0 1px 0 rgba(200, 215, 232, .07) inset, 0 2px 4px rgba(0, 0, 0, .25), 0 18px 36px -12px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+:root { --shadow: 0 1px 0 rgba(255, 255, 255, .85) inset, 0 2px 4px rgba(var(--ombra-col), .05), 0 16px 32px -14px rgba(var(--ombra-col), .24); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shadow: 0 1px 0 rgba(200, 215, 232, .07) inset, 0 2px 4px rgba(0, 0, 0, .25), 0 18px 36px -12px rgba(0, 0, 0, .6); } }
+:root[data-theme="dark"] { --shadow: 0 1px 0 rgba(200, 215, 232, .07) inset, 0 2px 4px rgba(0, 0, 0, .25), 0 18px 36px -12px rgba(0, 0, 0, .6); }
+
+/* riflessi d'acqua: stessa trama, luce bianca smorzata anche di notte */
+:root[data-theme="dark"] body::after { filter: grayscale(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::after { filter: grayscale(1); } }
+
+/* barra laterale: blu notte quasi grafite, con un filo di luce dall'alto */
+@media (min-width: 961px) {
+  .side { background: radial-gradient(120% 50% at 0% 0%, rgba(110, 140, 170, .22) 0%, transparent 60%), linear-gradient(180deg, #1b2735, #10171f); border-right: 1px solid rgba(255, 255, 255, .05); }
+  :root[data-theme="dark"] .side { background: radial-gradient(120% 50% at 0% 0%, rgba(110, 140, 170, .14) 0%, transparent 60%), linear-gradient(180deg, #121a23, #090d12); }
+}
+@media (min-width: 961px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .side { background: radial-gradient(120% 50% at 0% 0%, rgba(110, 140, 170, .14) 0%, transparent 60%), linear-gradient(180deg, #121a23, #090d12); } }
+nav.tabs a:focus-visible, nav.tabs button:focus-visible { outline-color: var(--punto); }
+.nav-grp { color: #7a8796; }
+/* la pagina in cui sei: un filo turchese a sinistra, unico colore del menu */
+@media (min-width: 961px) {
+  nav.tabs a[aria-current="page"] { position: relative; }
+  nav.tabs a[aria-current="page"]::before { content: ""; position: absolute; left: -6px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--punto); }
+}
+.dot.ok { background: var(--sem-ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sem-ok) 18%, transparent); }
+
+/* telefono: barra in basso grafite, la T di fine corsia è l'unico tocco di colore */
+@media (max-width: 960px) {
+  nav.tabs { border-color: rgba(255, 255, 255, .1); box-shadow: 0 14px 34px rgba(5, 10, 16, .4); }
+  nav.tabs a, nav.tabs .nav-more { color: rgba(228, 233, 238, .72); }
+  nav.tabs a[aria-current="page"] svg, nav.tabs .nav-more.on svg { background: rgba(200, 212, 224, .16); color: #ffffff; box-shadow: none; }
+  nav.tabs a[aria-current="page"]::after, nav.tabs .nav-more.on::after {
+    background: linear-gradient(var(--punto), var(--punto)) center top / 18px 3px no-repeat, linear-gradient(var(--punto), var(--punto)) center top / 3px 100% no-repeat; }
+}
+
+/* hero: finestra sull'acqua di sera; la foto e il cielo perdono saturazione, il sole resta */
+.hero { border-color: rgba(255, 255, 255, .14); box-shadow: 0 18px 44px rgba(10, 16, 24, .3);
+  background: radial-gradient(70% 90% at 85% 0%, rgba(125, 147, 168, .35), transparent 60%), radial-gradient(60% 70% at 10% 100%, rgba(70, 98, 127, .45), transparent 70%), linear-gradient(160deg, var(--hero-mid) 0%, var(--hero-deep) 75%); }
+.sky { filter: saturate(.3) brightness(.8); }
+.hero img { filter: saturate(.55) brightness(.92); }
+.hero.notte img { filter: brightness(.5) saturate(.35); }
+.hero.tramonto img, .hero.alba img { filter: saturate(.6) brightness(.9) sepia(.12); }
+.hero.has-img::before { background: linear-gradient(180deg, rgba(14, 20, 28, .08) 20%, rgba(14, 20, 28, .88) 100%); }
+.sky-sun { background: radial-gradient(circle at 40% 35%, #f6d8a0, #d99a45 70%); box-shadow: 0 0 0 12px rgba(227, 162, 74, .14), 0 0 50px 14px rgba(227, 162, 74, .22); }
+.chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+.chip.ok .dot { background: var(--sem-ok); } .chip.warn .dot { background: var(--sem-warn); } .chip.bad .dot { background: var(--sem-bad); }
+
+/* icona di sezione: la piastrella resta, in blu ardesia; il disegno diventa bianco */
+h2 .sec-ico { background: linear-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(255, 255, 255, .22) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(160deg, #6b8399, var(--piastrella) 55%, #34495e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 8px 18px -8px rgba(20, 30, 42, .5); }
+h2 .sec-ico svg { filter: grayscale(1) brightness(2.1); }
+.head h2 { color: var(--accent); }
+:root[data-theme="dark"] .head h2 { color: var(--fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .head h2 { color: var(--fg); } }
+
+/* pulsanti: l'azione principale è blu notte pieno (di notte grigio chiaro), senza bagliore */
+button.primary { background: linear-gradient(180deg, var(--cta-2), var(--cta)); color: var(--cta-fg); box-shadow: 0 6px 16px -6px rgba(var(--ombra-col), .45); }
+button:hover { border-color: color-mix(in srgb, var(--accent-2) 60%, transparent); }
+button.swipe.in { background: linear-gradient(90deg, #1b2d42, #2c4561 60%, #46627f); border-color: rgba(255, 255, 255, .25); box-shadow: 0 8px 22px -8px rgba(20, 30, 42, .55); }
+button.swipe.in .knob { color: #1b2d42; box-shadow: 0 0 14px rgba(255, 255, 255, .45); }
+details.aggiungi summary { color: var(--accent-2); }
+.seg a[aria-current="page"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent)); }
+
+/* valori dell'acqua: se è tutto a posto il numero resta neutro; colore solo fuori limite */
+.gauge.ok .v { color: var(--fg); }
+.g-zone { background: linear-gradient(90deg, rgba(125, 147, 168, .45), rgba(70, 98, 127, .7)); box-shadow: none; }
+.g-dot { background: radial-gradient(circle at 35% 30%, #ffffff, #eef1f4 60%, #d2d9e0); }
+.gauge.ok .g-dot { border-color: var(--accent-2); box-shadow: 0 3px 10px rgba(var(--ombra-col), .3); }
+.gauge.warn, .gauge.bad { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.gauge.bad { border-color: color-mix(in srgb, var(--bad) 50%, transparent); background-color: color-mix(in srgb, var(--bad-soft) 60%, transparent); }
+
+/* semaforo: la bolla resta, colori un filo meno accesi */
+.semaforo.ok, .semaforo.ok .luci { --c: var(--sem-ok); } .semaforo.warn, .semaforo.warn .luci { --c: var(--sem-warn); } .semaforo.bad, .semaforo.bad .luci { --c: var(--sem-bad); }
+.semaforo .luci { box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 16%, transparent), 0 0 26px 4px color-mix(in srgb, var(--c) 32%, transparent); }
+
+/* affollamento: anello d'acqua grigio-blu, verde/ambra/rosso solo quando conta */
+#ring-grad stop:first-child { stop-color: #9fb1c3; } #ring-grad stop:last-child { stop-color: #46627f; }
+.ring-fg { filter: none; }
+.ring-acqua path { fill: color-mix(in srgb, var(--accent-2) 22%, transparent); }
+.ring-acqua path + path { fill: color-mix(in srgb, var(--accent-2) 12%, transparent); }
+.folla i.on { box-shadow: none; }
+
+/* vuoto e caricamento: una goccia grigia */
+.empty::before { background: radial-gradient(circle at 35% 30%, #ffffff, #d2d9e0 55%, #8a9db0); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-2) 10%, transparent), 0 6px 16px rgba(var(--ombra-col), .18); }
+.giorno.oggi { border-color: var(--accent-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--punto) 22%, transparent); }
+ol.rules li::marker { color: var(--accent-2); }
+.toast { color: #e8ecf0; border-color: rgba(255, 255, 255, .12); }
+
+/* accesso: la vasca di notte, grigio e blu notte */
+.login { background:
+    linear-gradient(90deg, transparent calc(50% - 9px), rgba(0, 3, 8, .35) calc(50% - 9px) calc(50% + 9px), transparent calc(50% + 9px)),
+    linear-gradient(rgba(170, 195, 222, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(170, 195, 222, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+    radial-gradient(90% 55% at 50% 105%, rgba(110, 150, 190, .2), transparent 70%),
+    radial-gradient(70% 50% at 85% 0%, rgba(227, 162, 74, .12), transparent 60%),
+    linear-gradient(170deg, #2a3a4d, #18222e 55%, #0e1319); }
+
+/* =====================================================================
+   Essenziale
+   Meno cose da guardare, più chiaro cosa conta. Fondo grigio quasi piatto,
+   riquadri bianchi con un bordo sottile, un solo blu notte per titoli e azioni.
+   Della piscina restano il logo, la corsia al centro del fondo (appena visibile)
+   e le piastrelle solo come trama leggerissima. Niente riflessi che si muovono,
+   niente bagliori: il colore compare solo per stato, avvisi, guasti e valori fuori limite.
+   ===================================================================== */
+:root { --bg: #eef0f3; --surface: #ffffff; --surface-2: #f6f7f9; --line: #e0e4e9; --fuga: rgba(23, 33, 44, .025); --corsia-fondo: rgba(27, 45, 66, .045);
+  --shadow: 0 1px 2px rgba(20, 30, 42, .05); --r: 16px; --r-sm: 10px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1419; --surface: #171d24; --surface-2: #1c232b; --line: #283039; --fuga: rgba(170, 195, 222, .02); --corsia-fondo: rgba(0, 0, 0, .28); --lampada: transparent; --shadow: none; } }
+:root[data-theme="dark"] { --bg: #0f1419; --surface: #171d24; --surface-2: #1c232b; --line: #283039; --fuga: rgba(170, 195, 222, .02); --corsia-fondo: rgba(0, 0, 0, .28); --lampada: transparent; --shadow: none; }
+
+/* fondo: piatto, con la corsia e la trama delle piastrelle appena accennate */
+body::before { background:
+    linear-gradient(90deg, transparent calc(50% - 9px), var(--corsia-fondo) calc(50% - 9px) calc(50% + 9px), transparent calc(50% + 9px)),
+    linear-gradient(var(--fuga) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--fuga) 1px, transparent 1px) 0 0 / 36px 36px,
+    var(--bg); }
+body::after { display: none; }
+*, *::before, *::after { animation: none !important; }
+
+/* riquadri: bianchi, bordo sottile, niente lucido */
+.panel, .tile, .card, .fam, .avviso, .semaforo, .seg, .popup-box, .gauge, .consumo, .sugg li, .alerts li, .login-card, h2 .sec-ico { background-image: none !important; }
+.panel, .tile, .card, .fam, .avviso, .semaforo, .seg, .popup-box { background-color: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.panel, .card, .semaforo, .fam, .popup-box { border-radius: 16px; }
+.tile, .avviso { border-radius: 14px; }
+.gauge, .sem-msg, .consumo, .membro-row, .alerts li, .sugg li { border-radius: 10px; }
+.bento { gap: 20px; }
+.card, .panel { padding: 24px; }
+@media (max-width: 560px) { .card, .panel { padding: 18px; } .bento { gap: 14px; } }
+main.wrap { gap: 28px; }
+
+/* titoli: restano stretti come le scritte di profondità, ma più piccoli e senza icona colorata */
+.head h2 { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1; color: var(--accent); }
+.head p { color: var(--muted); font-size: .98rem; }
+h2 .sec-ico { width: 36px; height: 36px; border-radius: 8px; margin-right: 12px; background: var(--accent-soft) !important; box-shadow: none; }
+h2 .sec-ico svg { width: 22px; height: 22px; filter: grayscale(1) brightness(.55) contrast(1.4); opacity: .9; }
+:root[data-theme="dark"] h2 .sec-ico svg { filter: grayscale(1) brightness(1.8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 .sec-ico svg { filter: grayscale(1) brightness(1.8); } }
+.sub-h, .panel h3, .card h3 { font-size: 1.2rem; }
+.lbl, .gauge .k { color: var(--muted); font-weight: 600; font-size: .85rem; }
+.tile-val { font-size: 2.4rem; }
+.gauge .v { font-size: 2.1rem; }
+
+/* barra laterale: blu notte pieno, senza sfumature */
+@media (min-width: 961px) {
+  .side, :root[data-theme="dark"] .side { background: #17212c; border-right: 0; }
+  .side-brand h1 { font-size: 1.25rem; }
+  nav.tabs a { font-weight: 500; }
+  nav.tabs a[aria-current="page"] { font-weight: 700; }
+  .side-status { background: transparent; border-color: rgba(255, 255, 255, .1); }
+}
+@media (min-width: 961px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .side { background: #0b1015; } }
+:root[data-theme="dark"] .side { background: #0b1015; }
+@media (max-width: 960px) {
+  nav.tabs { background: #17212c; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 6px 20px rgba(5, 10, 16, .25); }
+  .side-foot button { background: var(--surface); border-color: var(--line); }
+}
+
+/* home: foto o blu notte pieno, titolo più contenuto, niente cielo, stelle, sole o onde */
+.hero { min-height: 240px; border: 0; border-radius: 18px; box-shadow: none; background: #1b2735; }
+.hero::before, .hero::after, .sky, .sky-sun, .sky-stars, .waves { display: none !important; }
+.hero.has-img::before { display: block !important; background: linear-gradient(180deg, rgba(14, 20, 28, .1) 10%, rgba(14, 20, 28, .82) 100%); }
+.hero img { filter: saturate(.5) brightness(.9) !important; }
+.hero-in { padding-bottom: 28px !important; }
+.hero h2 { font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: .92; }
+.chip { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .16); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hero-tools button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (max-width: 560px) { .hero { min-height: 220px; border-radius: 16px; } }
+
+/* semaforo: un pallino pieno e la frase, si capisce al primo sguardo */
+.semaforo::before, .semaforo .luci::before, .semaforo .luci::after { display: none; }
+.semaforo .luci { width: 56px; height: 56px; background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 16%, transparent); }
+.sem-msg { border: 0; }
+
+/* valori: tubo sottile, zona giusta grigia, il pallino si colora solo fuori limite */
+.g-track { height: 8px; box-shadow: none; background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.g-zone { background: color-mix(in srgb, var(--accent-2) 35%, transparent); }
+.g-dot { width: 16px; height: 16px; margin-left: -8px; border-width: 3px; background: var(--surface); box-shadow: none !important; }
+.ring-fg { stroke-width: 7; } .ring-bg { stroke-width: 7; }
+.ring-acqua { display: none; }
+
+/* pulsanti: piatti; l'azione principale è l'unico pieno */
+button { border-radius: 10px; box-shadow: none; }
+button.primary { background: var(--cta); border-radius: 10px; box-shadow: none; }
+button.swipe.in { background: var(--cta); box-shadow: none; border-color: transparent; }
+input, select, textarea { border-radius: 10px; background: var(--surface); }
+.toast { backdrop-filter: none; -webkit-backdrop-filter: none; background: #17212c; }
+.sheet-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+.empty::before { box-shadow: none; background: color-mix(in srgb, var(--accent-2) 25%, var(--surface)); }
+.card > .muted:only-child::after { background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--fg) 6%, transparent) 0 14px, transparent 14px 28px); }
+
+/* accesso: blu notte pieno con la corsia */
+.login { background: linear-gradient(90deg, transparent calc(50% - 9px), rgba(0, 0, 0, .18) calc(50% - 9px) calc(50% + 9px), transparent calc(50% + 9px)), #17212c; }
+
+/* barra in basso sul telefono: attaccata al bordo, a tutta larghezza.
+   La voce attiva è in colore pieno con una linea sottile in alto, come il bordo della corsia. */
+:root { --nav-bg: #ffffff; --nav-fg: #6b7682; --nav-on: #17212c; --nav-line: #e0e4e9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nav-bg: #12181e; --nav-fg: #8794a1; --nav-on: #eef2f6; --nav-line: #232b34; } }
+:root[data-theme="dark"] { --nav-bg: #12181e; --nav-fg: #8794a1; --nav-on: #eef2f6; --nav-line: #232b34; }
+@media (max-width: 960px) {
+  nav.tabs { left: 0; right: 0; bottom: 0; border-radius: 0; border: 0; border-top: 1px solid var(--nav-line); background: var(--nav-bg); box-shadow: 0 -4px 16px rgba(20, 30, 42, .06);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); gap: 0; }
+  nav.tabs a, nav.tabs .nav-more { color: var(--nav-fg); gap: 4px; padding: 10px 2px 9px; border-radius: 0; min-height: 58px; justify-content: center; }
+  nav.tabs a span, nav.tabs .nav-more span { font-family: var(--font-display); font-size: .84rem; font-weight: 700; letter-spacing: .01em; overflow: visible; text-overflow: clip; }
+  nav.tabs a svg, nav.tabs .nav-more svg { width: 24px; height: 24px; padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; transform: none !important; opacity: 1; }
+  nav.tabs a[aria-current="page"], nav.tabs .nav-more.on { color: var(--nav-on); background: transparent; }
+  nav.tabs a[aria-current="page"] svg, nav.tabs .nav-more.on svg { color: var(--nav-on); stroke-width: 2.2; }
+  nav.tabs a[aria-current="page"]::after, nav.tabs .nav-more.on::after { content: ""; position: absolute; top: -1px; bottom: auto; left: 50%; width: 32px; height: 3px; margin-left: -16px; border-radius: 0 0 3px 3px; background: var(--nav-on); box-shadow: none; }
+  nav.tabs a:active, nav.tabs .nav-more:active { background: color-mix(in srgb, var(--nav-on) 6%, transparent); }
+  main.wrap { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 380px) { nav.tabs a, nav.tabs .nav-more { padding-inline: 0; } nav.tabs a span, nav.tabs .nav-more span { font-size: .76rem; letter-spacing: 0; } }
 </style>
 </head>
 <body>
@@ -2013,7 +2276,7 @@ function applicaTema() {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   $$('img.logo').forEach(i => { i.src = dark ? 'icon-notte.svg' : 'icon-scura.svg'; });
   const ll = $('#login-logo'); if (ll) ll.src = dark ? 'icon-notte.svg' : 'logo.svg';
-  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = dark ? '#040e20' : '#0b1f3a';
+  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = dark ? '#0f1419' : '#17212c';
   $$('.tema button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === pref ? 'true' : 'false'));
 }
 function impostaTema(v) { lsSet('piscina-tema', v); applicaTema(); }
