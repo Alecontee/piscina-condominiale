@@ -940,6 +940,13 @@ details.aggiungi summary { cursor: pointer; font-weight: 700; color: var(--accen
 details.aggiungi[open] summary { margin-bottom: 10px; }
 #sub-riservata, #sub-turni { display: flex; flex-direction: column; gap: 16px; }
 #sub-riservata[hidden], #sub-turni[hidden] { display: none; }
+/* menu laterale: sezioni divise in gruppi */
+.nav-grp { display: block; padding: 14px 12px 2px; font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--side-muted); }
+nav.tabs i.lg { font-style: normal; }
+@media (max-width: 960px) { .nav-grp { display: none !important; } nav.tabs i.lg { display: none; } }
+@media (min-width: 961px) { .side { overflow-y: auto; } }
+@media (max-width: 600px) { .settimana { width: 100%; justify-content: space-between; } .settimana b { font-size: 1rem; } }
+
 </style>
 </head>
 <body>
@@ -975,10 +982,16 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
   </div>
   <nav class="tabs" aria-label="Sezioni">
       <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a>
-      <a href="#bacheca" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3a1 1 0 0 0 1 1h2l5.5 4V5.5L7 9.5H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Bacheca</span></a>
-      <a href="#manutenzione" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.7a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg><span>Manutenzione</span></a>
-      <a href="#condomini" class="st nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/></svg><span>Condomini</span></a>
+      <span class="nav-grp st">Ogni giorno</span>
       <a href="#ingressi" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="10" height="17" rx="1.2"/><path d="M15 5.5h3.5v15H15"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg><span>Ingressi</span></a>
+      <a href="#manutenzione" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.7a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg><span>Manutenzione</span></a>
+      <a href="#avvisi" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3a1 1 0 0 0 1 1h2l5.5 4V5.5L7 9.5H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Avvisi<i class="lg"> e guasti</i></span></a>
+      <span class="nav-grp st">Organizzazione</span>
+      <a href="#bagnini" class="st nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 4v4.6M12 15.4V20M4 12h4.6M15.4 12H20"/></svg><span>Bagnini</span></a>
+      <a href="#condomini" class="st nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/></svg><span>Condomini</span></a>
+      <span class="nav-grp ad">Amministrazione</span>
+      <a href="#acquisti" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span>Acquisti</span></a>
+      <a href="#info" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>Info piscina</span></a>
       <a href="#impostazioni" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Impostazioni</span></a>
       <button type="button" class="nav-more st" id="nav-more" data-act="altro" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg><span>Altro</span></button>
   </nav>
@@ -1000,7 +1013,7 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
       <img id="hero-img" alt="" hidden>
       <div class="sky" aria-hidden="true"><span class="sky-stars"></span></div><span class="sky-sun" aria-hidden="true"></span>
       <div class="waves" aria-hidden="true"><svg class="w2" viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 22 C 50 6 100 6 150 22 S 250 38 300 22 S 400 6 450 22 S 550 38 600 22 S 700 6 750 22 S 850 38 900 22 S 1000 6 1050 22 S 1150 38 1200 22 V 44 H 0 Z" fill="rgba(255,255,255,.16)"/></svg><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 22 C 50 6 100 6 150 22 S 250 38 300 22 S 400 6 450 22 S 550 38 600 22 S 700 6 750 22 S 850 38 900 22 S 1000 6 1050 22 S 1150 38 1200 22 V 44 H 0 Z" fill="var(--bg)" transform="translate(0 8)"/></svg></div>
-      <div class="hero-tools ad"><button class="sm" data-go="impostazioni">Cambia immagine</button></div>
+      <div class="hero-tools ad"><button class="sm" data-go="info">Cambia immagine</button></div>
       <div class="hero-in">
         <span class="hero-saluto" id="hero-saluto"></span>
         <span class="hero-date" id="home-date">—</span>
@@ -1032,35 +1045,26 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
     </div>
     <div class="panel st">
       <div class="head">
-        <h3>Per gli operatori <span class="tag">Riservato</span></h3>
+        <h3>Da controllare oggi <span class="tag">Operatori</span></h3>
         <div class="actions">
-          <button class="primary sm" data-go="ordinaria">Nuova misurazione</button>
+          <button class="primary sm" data-go="manutenzione">Nuova misurazione</button>
           <button class="sm" data-go="ingressi">Registra ingresso</button>
-          <button class="sm" data-go="bacheca">Pubblica un avviso</button>
+          <button class="sm" data-go="avvisi">Avviso o guasto</button>
         </div>
       </div>
-      <div class="tiles" id="home-staff-tiles"></div>
-      <span class="lbl">Da controllare</span>
       <ul class="alerts" id="home-alerts"><li>Caricamento…</li></ul>
     </div>
   </section>
 
-  <!-- MANUTENZIONE: ordinaria, turni dei bagnini, area riservata agli amministratori -->
+  <!-- MANUTENZIONE: solo la manutenzione ordinaria dell'acqua -->
   <section class="tab" id="tab-manutenzione" hidden>
     <div class="head">
       <div>
         <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 4s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="#4fb3ee"/><path d="M10 18a3.5 3.5 0 0 0 3 3.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="21" y="9" width="5" height="17" rx="2.5" fill="#ffb547"/><rect x="21" y="18" width="5" height="8" rx="2.5" fill="#ff9e2c"/><path d="M20 9h7" stroke="#0d3b5e" stroke-width="2" stroke-linecap="round"/></svg></span>Manutenzione</h2>
-        <p>Le misure quotidiane dell'acqua con i prodotti aggiunti, i turni e le mansioni dei bagnini. Gli amministratori hanno in più una scheda riservata per gli acquisti.</p>
+        <p>Le misure quotidiane dell'acqua, i prodotti aggiunti e lo storico. Turni e acquisti hanno ora una sezione propria.</p>
       </div>
     </div>
     <div class="tiles" id="mn-sum"></div>
-    <nav class="seg" aria-label="Parti della manutenzione">
-      <a href="#ordinaria" id="seg-ordinaria"><b>Ordinaria</b><span>Misure dell'acqua e prodotti</span></a>
-      <a href="#turni" id="seg-turni"><b>Turni</b><span>Chi è di turno e cosa fa</span></a>
-      <a href="#riservata" id="seg-riservata" class="ad"><b>Acquisti</b><span>Solo amministratori</span></a>
-    </nav>
-
-    <div class="sub" id="sub-ordinaria">
     <div class="panel">
       <h3>Nuova misurazione</h3>
       <form class="grid" id="or-form" autocomplete="off">
@@ -1112,9 +1116,17 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
       </div>
       <div class="tbl-wrap" id="or-list"><div class="empty">Caricamento…</div></div>
     </div>
-    </div>
+  </section>
 
-    <div class="sub" id="sub-turni" hidden>
+  <!-- BAGNINI: turni e mansioni -->
+  <section class="tab" id="tab-bagnini" hidden>
+    <div class="head">
+      <div>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#ff4f42"/><circle cx="16" cy="16" r="5.5" fill="#fff"/><path d="M16 5v5.5M16 21.5V27M5 16h5.5M21.5 16H27" stroke="#fff" stroke-width="3.2"/></svg></span>Bagnini</h2>
+        <p>Chi è di turno e cosa deve fare. <span class="ad">Li scrivi tu: gli operatori li vedono senza poterli cambiare.</span><span class="st-only">Li prepara l'amministratore: qui li consulti.</span></p>
+      </div>
+    </div>
+    <div class="tiles" id="bg-sum"></div>
     <div class="panel">
       <div class="head">
         <h3>Turni dei bagnini</h3>
@@ -1153,9 +1165,16 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
         </form>
       </details>
     </div>
-    </div>
+  </section>
 
-    <div class="sub ad" id="sub-riservata" hidden>
+  <!-- ACQUISTI: solo amministratori -->
+  <section class="tab" id="tab-acquisti" hidden>
+    <div class="head">
+      <div>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h3.5l3 13h13l3-10H9" fill="none" stroke="#1f8fd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="10" width="13" height="8" rx="1.5" fill="#ffb547"/><circle cx="12.5" cy="25" r="2" fill="#0d3b5e"/><circle cx="21.5" cy="25" r="2" fill="#0d3b5e"/></svg></span>Acquisti</h2>
+        <p>Prodotti e materiali da comprare o già comprati, con costi e fornitori.</p>
+      </div>
+    </div>
     <div class="riservata-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span><b>Solo amministratori.</b> Operatori e condomini non vedono gli acquisti.</span></div>
     <div class="panel">
       <div class="head">
@@ -1180,8 +1199,8 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
         </form>
       </details>
     </div>
-    </div>
   </section>
+
 
   <!-- CONDOMINI -->
   <section class="tab" id="tab-condomini" hidden>
@@ -1210,6 +1229,7 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
         <p>Leggi la tessera o cerca la persona per nome: vedi subito se può entrare e registri ingresso e uscita. Gli accessi negati restano nel registro.</p>
       </div>
     </div>
+    <div class="tiles" id="acc-sum"></div>
     <div class="panel scan">
       <div class="scan-row">
         <div class="field" style="flex:1 1 280px"><label for="tes-code">Controllo tessera</label>
@@ -1251,11 +1271,12 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
   </section>
 
   <!-- BACHECA (operatori) -->
-  <section class="tab" id="tab-bacheca" hidden>
+  <!-- AVVISI E GUASTI (operatori e amministratori) -->
+  <section class="tab" id="tab-avvisi" hidden>
     <div class="head">
       <div>
-        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13v6a2 2 0 0 0 2 2h3l9 6V5l-9 6H7a2 2 0 0 0-2 2z" fill="#ff9e2c"/><path d="M23 11a6 6 0 0 1 0 10M26 8a10 10 0 0 1 0 16" stroke="#1f8fd6" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>Bacheca</h2>
-        <p>Quello che pubblichi qui compare nella Home dei condomini: apertura, orari, avvisi e regolamento. <span class="st-only">Gli operatori segnalano guasti e pubblicano avvisi; orari, regolamento e informazioni li decidono gli amministratori.</span></p>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13v6a2 2 0 0 0 2 2h3l9 6V5l-9 6H7a2 2 0 0 0-2 2z" fill="#ff9e2c"/><path d="M23 11a6 6 0 0 1 0 10M26 8a10 10 0 0 1 0 16" stroke="#1f8fd6" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>Avvisi e guasti</h2>
+        <p>Quello che pubblichi qui compare in cima alla Home dei condomini. <span class="st-only">Orari e regolamento li cura l'amministratore in Info piscina.</span><span class="ad">Orari, regolamento e contatti sono in <a href="#info">Info piscina</a>.</span></p>
       </div>
     </div>
     <div class="panel sos">
@@ -1276,7 +1297,40 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
       </form>
       <div id="sos-list" class="urgenti"></div>
     </div>
-    <div class="panel ad">
+    <div class="panel">
+      <h3>Avvisi</h3>
+      <form class="grid" id="av-form" autocomplete="off">
+        <div class="field wide"><label for="av-testo">Testo dell'avviso</label><textarea id="av-testo" maxlength="600" required placeholder="Es. Sabato la piscina apre alle 15:00 per la pulizia del fondo."></textarea></div>
+        <div class="field"><label for="av-tipo">Tipo</label><select id="av-tipo"><option value="info">Informazione</option><option value="importante">Importante: in cima alla Home</option></select></div>
+        <div class="field"><label for="av-scad">Visibile fino al</label><input type="date" id="av-scad"><div class="hint">Facoltativo: dopo questa data sparisce dalla Home</div></div>
+        <div class="form-actions"><button class="primary" type="submit">Pubblica avviso</button></div>
+      </form>
+      <div id="av-list" class="avvisi"><div class="empty">Caricamento…</div></div>
+    </div>
+  </section>
+
+  <!-- INFO PISCINA: quello che i condomini leggono nella Home (amministratore) -->
+  <section class="tab" id="tab-info" hidden>
+    <div class="head">
+      <div>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="4" fill="#1f8fd6"/><path d="M5 12h22" stroke="#0d3b5e" stroke-width="2"/><path d="M10 17h12M10 21h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#ffb547"/></svg></span>Info piscina</h2>
+        <p>Tutto quello che i condomini leggono nella Home: nome e foto, apertura e orari, regolamento, contatti.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Nome e immagine della Home</h3>
+      <div class="actions" style="align-items:flex-end"><div class="field" style="flex:1 1 260px"><label for="imp-nome">Nome della piscina</label><input type="text" id="imp-nome" maxlength="80"></div><button type="button" data-act="salva-nome">Salva nome</button></div>
+      <div class="img-prev" id="img-prev"></div>
+      <div class="actions">
+        <input type="file" id="img-file" accept="image/*" hidden>
+        <button class="primary" data-act="img-pick" id="img-pick">Carica immagine</button>
+        <label class="check" for="img-pos" style="gap:6px">Inquadratura
+          <select id="img-pos" style="width:auto"><option value="top">In alto</option><option value="center">Al centro</option><option value="bottom">In basso</option></select></label>
+        <button class="danger" data-act="img-del" id="img-del" hidden>Rimuovi immagine</button>
+      </div>
+      <p class="small muted" style="margin:0" id="img-note">Meglio una foto orizzontale della piscina, larga almeno 1600 pixel. Le immagini grandi vengono ridotte automaticamente.</p>
+    </div>
+    <div class="panel">
       <h3>Apertura e orari</h3>
       <form class="grid" id="ba-form" autocomplete="off">
         <div class="field"><label for="ba-stato">Stato della piscina</label><select id="ba-stato"><option value="aperta">Aperta secondo orario</option><option value="chiusa">Chiusa fino a nuovo avviso</option></select></div>
@@ -1295,23 +1349,13 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
       </form>
     </div>
     <div class="panel">
-      <h3>Avvisi</h3>
-      <form class="grid" id="av-form" autocomplete="off">
-        <div class="field wide"><label for="av-testo">Testo dell'avviso</label><textarea id="av-testo" maxlength="600" required placeholder="Es. Sabato la piscina apre alle 15:00 per la pulizia del fondo."></textarea></div>
-        <div class="field"><label for="av-tipo">Tipo</label><select id="av-tipo"><option value="info">Informazione</option><option value="importante">Importante: in cima alla Home</option></select></div>
-        <div class="field"><label for="av-scad">Visibile fino al</label><input type="date" id="av-scad"><div class="hint">Facoltativo: dopo questa data sparisce dalla Home</div></div>
-        <div class="form-actions"><button class="primary" type="submit">Pubblica avviso</button></div>
-      </form>
-      <div id="av-list" class="avvisi"><div class="empty">Caricamento…</div></div>
-    </div>
-    <div class="panel ad">
       <h3>Regolamento</h3>
       <form id="re-form" style="display:flex;flex-direction:column;gap:10px" autocomplete="off">
         <div class="field"><label for="re-testo">Una regola per riga</label><textarea id="re-testo" rows="8" maxlength="4000" placeholder="Doccia obbligatoria prima di entrare in vasca"></textarea></div>
         <div class="actions"><button class="primary" type="submit">Salva regolamento</button><button type="button" data-act="re-modello">Usa un modello</button></div>
       </form>
     </div>
-    <div class="panel ad">
+    <div class="panel">
       <h3>Informazioni utili</h3>
       <form class="grid" id="in-form" autocomplete="off">
         <div class="field" style="grid-column: span 2"><label for="in-contatti">Contatti, uno per riga</label><textarea id="in-contatti" rows="5" maxlength="1500" placeholder="Custode: 333 123 4567&#10;Amministratore: 02 123 4567"></textarea><div class="hint">Scrivi nome o ruolo, due punti, numero. Il 112 compare sempre.</div></div>
@@ -1321,29 +1365,18 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
     </div>
   </section>
 
+
   <!-- IMPOSTAZIONI (amministratore) -->
   <section class="tab" id="tab-impostazioni" hidden>
     <div class="head">
       <div>
         <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22M5 16h22M5 23h22" stroke="#9cb0c8" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="9" r="3.6" fill="#1f8fd6"/><circle cx="11" cy="16" r="3.6" fill="#ff9e2c"/><circle cx="23" cy="23" r="3.6" fill="#34d17f"/></svg></span>Impostazioni</h2>
-        <p>Limiti predefiniti secondo l'Accordo Stato-Regioni del 16/01/2003 (acqua in vasca). Verifica sempre il regolamento della tua ASL e del condominio.</p>
+        <p>Chi può entrare nel sito, le regole d'ingresso in piscina e i limiti dell'acqua.</p>
       </div>
-    </div>
-    <div class="panel">
-      <h3>Immagine della Home</h3>
-      <div class="img-prev" id="img-prev"></div>
-      <div class="actions">
-        <input type="file" id="img-file" accept="image/*" hidden>
-        <button class="primary" data-act="img-pick" id="img-pick">Carica immagine</button>
-        <label class="check" for="img-pos" style="gap:6px">Inquadratura
-          <select id="img-pos" style="width:auto"><option value="top">In alto</option><option value="center">Al centro</option><option value="bottom">In basso</option></select></label>
-        <button class="danger" data-act="img-del" id="img-del" hidden>Rimuovi immagine</button>
-      </div>
-      <p class="small muted" style="margin:0" id="img-note">Meglio una foto orizzontale della piscina, larga almeno 1600 pixel. Le immagini grandi vengono ridotte automaticamente.</p>
     </div>
     <div class="panel">
       <div class="head"><h3>Persone invitate</h3><button type="button" class="sm" data-act="copia-link">Copia l'indirizzo del sito</button></div>
-      <p class="small muted" style="margin:0">Può entrare solo chi è in questo elenco, con il link o il codice che riceve via email. <b>Condomini</b>: vedono solo la Home. <b>Operatori</b>: Bacheca, Manutenzione, Ingressi e consultazione dei condomini. <b>Amministratori</b>: tutto. Dopo averli aggiunti, manda alle persone l'indirizzo del sito.</p>
+      <p class="small muted" style="margin:0">Può entrare solo chi è in questo elenco, con il link o il codice che riceve via email. <b>Condomini</b>: vedono solo la Home. <b>Operatori</b>: Ingressi, Manutenzione, Avvisi e guasti; consultano Bagnini e Condomini. <b>Amministratori</b>: tutto. Dopo averli aggiunti, manda alle persone l'indirizzo del sito.</p>
       <form class="grid" id="inv-form" autocomplete="off">
         <div class="field" style="grid-column: span 2"><label for="inv-email">Email, anche più di una</label><textarea id="inv-email" rows="2" required placeholder="mario.rossi@email.it"></textarea><div class="hint">Separa gli indirizzi con un a capo o una virgola.</div></div>
         <div class="field"><label for="inv-nome">Nome</label><input id="inv-nome" maxlength="80" placeholder="Facoltativo"></div>
@@ -1356,14 +1389,15 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
     </div>
     <div class="panel">
       <form class="grid" id="imp-form" autocomplete="off">
-        <div class="field wide"><span class="lbl">Generale</span></div>
-        <div class="field" style="grid-column: span 2"><label for="imp-nome">Nome della piscina</label><input type="text" id="imp-nome" maxlength="80"></div>
+        <div class="field wide"><span class="lbl">Regole d'ingresso</span><span class="small muted">Valgono al cancello, in Ingressi.</span></div>
         <div class="field"><label for="imp-cap">Capienza massima (persone)</label><input type="number" id="imp-cap" min="1" step="1"></div>
-        <div class="field"><label for="imp-ore">Avviso se nessuna misura da (ore)</label><input type="number" id="imp-ore" min="1" step="1"></div>
         <div class="field"><label for="imp-eta">Minori accompagnati sotto i (anni)</label><input type="number" id="imp-eta" min="0" max="18" step="1"></div>
         <div class="field"><label for="imp-osp">Ospiti al giorno per famiglia</label><input type="number" id="imp-osp" min="0" step="1"></div>
 
-        <div class="field wide"><span class="lbl">Limiti di attenzione dell'acqua</span><span class="small muted">Oltre questi valori il semaforo diventa giallo.</span></div>
+        <div class="field wide"><span class="lbl">Limiti dell'acqua</span><span class="small muted">Predefiniti secondo l'Accordo Stato-Regioni del 16/01/2003. Verifica sempre il regolamento della tua ASL e del condominio.</span></div>
+        <div class="field"><label for="imp-ore">Avviso se nessuna misura da (ore)</label><input type="number" id="imp-ore" min="1" step="1"></div>
+
+        <div class="field wide"><span class="lbl">Attenzione</span><span class="small muted">Oltre questi valori il semaforo diventa giallo.</span></div>
         <div class="field"><label for="imp-phmin">pH minimo</label><input type="number" id="imp-phmin" step="0.1"></div>
         <div class="field"><label for="imp-phmax">pH massimo</label><input type="number" id="imp-phmax" step="0.1"></div>
         <div class="field"><label for="imp-clmin">Cloro libero min (mg/l)</label><input type="number" id="imp-clmin" step="0.05"></div>
@@ -1371,7 +1405,7 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
         <div class="field"><label for="imp-ccmax">Cloro combinato max (mg/l)</label><input type="number" id="imp-ccmax" step="0.05"></div>
         <div class="field"><label for="imp-tamin">Temp. acqua min (°C)</label><input type="number" id="imp-tamin" step="0.5"></div>
         <div class="field"><label for="imp-tamax">Temp. acqua max (°C)</label><input type="number" id="imp-tamax" step="0.5"></div>
-        <div class="field wide"><span class="lbl">Limiti di divieto di balneazione</span><span class="small muted">Oltre questi valori non si può stare in acqua e il semaforo diventa rosso.</span></div>
+        <div class="field wide"><span class="lbl">Divieto di balneazione</span><span class="small muted">Oltre questi valori non si può stare in acqua e il semaforo diventa rosso.</span></div>
         <div class="field"><label for="imp-phstopmin">pH minimo per il bagno</label><input type="number" id="imp-phstopmin" step="0.1"></div>
         <div class="field"><label for="imp-phstopmax">pH massimo per il bagno</label><input type="number" id="imp-phstopmax" step="0.1"></div>
         <div class="field"><label for="imp-clstopmin">Cloro libero min per il bagno (mg/l)</label><input type="number" id="imp-clstopmin" step="0.05"></div>
@@ -1406,7 +1440,10 @@ details.aggiungi[open] summary { margin-bottom: 10px; }
 <div class="sheet" id="altro" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Altre sezioni">
     <span class="sheet-grip" aria-hidden="true"></span>
+    <a href="#bagnini" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 4v4.6M12 15.4V20M4 12h4.6M15.4 12H20"/></svg><span>Bagnini</span></a>
     <a href="#condomini" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/></svg><span>Condomini</span></a>
+    <a href="#acquisti" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span>Acquisti</span></a>
+    <a href="#info" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>Info piscina</span></a>
     <a href="#impostazioni" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Impostazioni</span></a>
     <div class="tema" role="group" aria-label="Tema"><button type="button" data-act="tema" data-v="auto">Automatico</button><button type="button" data-act="tema" data-v="light">Chiaro</button><button type="button" data-act="tema" data-v="dark">Notte</button></div>
     <div class="sheet-foot"><span class="small muted" id="altro-user"></span><button type="button" data-act="esci">Esci</button></div>
@@ -1432,7 +1469,10 @@ const DEFAULT_CFG = { nome: 'Piscina condominiale', capienza: 30, oreMax: 12, ph
 const STATI = { da_fare: 'Da fare', in_corso: 'In corso', completato: 'Completato' };
 const UNITA = ['kg', 'g', 'l', 'ml', 'pastiglie'];
 /* scheda → livello minimo: viewer < staff < admin */
-const TABS = { home: 'viewer', bacheca: 'staff', manutenzione: 'staff', condomini: 'staff', ingressi: 'staff', impostazioni: 'admin' };
+const TABS = { home: 'viewer', ingressi: 'staff', manutenzione: 'staff', avvisi: 'staff', bagnini: 'staff', condomini: 'staff', acquisti: 'admin', info: 'admin', impostazioni: 'admin' };
+/* indirizzi vecchi: continuano a funzionare */
+const ALIAS = { bacheca: 'avvisi', ordinaria: 'manutenzione', straordinaria: 'manutenzione', turni: 'bagnini', riservata: 'acquisti' };
+const ALTRO = ['bagnini', 'condomini', 'acquisti', 'info', 'impostazioni'];
 const RANK = { viewer: 0, staff: 1, admin: 2 };
 const ROLE_LBL = { viewer: 'Condomino · sola consultazione', staff: 'Operatore', admin: 'Amministratore' };
 
@@ -1565,25 +1605,18 @@ function presCount() {
 
 /* ---------- navigazione e permessi ---------- */
 function route() {
-  let h = location.hash.slice(1), sub = null;
-  if (h === 'straordinaria') h = 'ordinaria';
-  if (h === 'ordinaria' || h === 'turni' || h === 'riservata') { sub = h === 'riservata' && !isAdmin() ? 'ordinaria' : h; h = 'manutenzione'; }
-  return { t: TABS[h] && RANK[S.role] >= RANK[TABS[h]] ? h : 'home', sub };
+  let h = location.hash.slice(1);
+  if (ALIAS[h]) h = ALIAS[h];
+  return { t: TABS[h] && RANK[S.role] >= RANK[TABS[h]] ? h : 'home' };
 }
 function showTab() {
-  const { t, sub } = route();
-  if (sub) S.sub = sub;
+  const { t } = route();
   Object.keys(TABS).forEach(id => { $('#tab-' + id).hidden = id !== t; });
   $$('nav.tabs a, .sheet-link').forEach(a => { if (a.getAttribute('href') === '#' + t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#nav-more').classList.toggle('on', t === 'condomini' || t === 'impostazioni');
+  $('#nav-more').classList.toggle('on', ALTRO.includes(t));
   apriAltro(false);
-  if (S.sub === 'riservata' && !isAdmin()) S.sub = 'ordinaria';
-  ['ordinaria', 'turni', 'riservata'].forEach(k => {
-    $('#sub-' + k).hidden = S.sub !== k;
-    if (S.sub === k) $('#seg-' + k).setAttribute('aria-current', 'page'); else $('#seg-' + k).removeAttribute('aria-current');
-  });
   if (t === 'ingressi' && matchMedia('(pointer: fine)').matches) setTimeout(() => $('#tes-code').focus({ preventScroll: true }), 50);
-  if (t === 'manutenzione' && S.sub === 'ordinaria') { if (!$('#or-ts').value) $('#or-ts').value = localInput(); fillAria(); }
+  if (t === 'manutenzione') { if (!$('#or-ts').value) $('#or-ts').value = localInput(); fillAria(); }
 }
 window.addEventListener('hashchange', showTab);
 function apriAltro(on) {
@@ -1869,7 +1902,7 @@ function renderMeteo() {
   const fonte = m && m.aggiornato ? `<span class="small muted">Aggiornato alle ${fmtT(m.aggiornato)} · fonte ${esc(m.fonte)}</span>` : '';
   if (!meteoOggi()) {
     const a = apertura();
-    const msg = S.meteoErr ? 'Previsioni meteo non raggiungibili in questo momento: il sito riprova da solo tra poco.' : a.open === null ? 'Le previsioni ora per ora compaiono nei giorni di apertura, quando gli orari sono pubblicati in Bacheca.'
+    const msg = S.meteoErr ? 'Previsioni meteo non raggiungibili in questo momento: il sito riprova da solo tra poco.' : a.open === null ? 'Le previsioni ora per ora compaiono nei giorni di apertura, quando gli orari sono pubblicati.'
       : a.open === false && a.label !== 'Chiusa ora' && a.label !== 'Chiusa per oggi' ? 'Oggi la piscina è chiusa: le previsioni ora per ora compaiono nei giorni di apertura.'
       : 'Previsioni non disponibili per l\'orario di oggi.';
     box.innerHTML = `<div class="head"><h3>Meteo${m && m.luogo ? ' a ' + esc(m.luogo) : ''}</h3>${fonte}</div>${adesso()}<div class="small muted">${msg}</div>${giorniHtml(m)}`;
@@ -1952,7 +1985,7 @@ const MSG_SEM = {
     '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#34d17f"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
   warn: ['Con attenzione', 'Prima di scendere in vasca controlla gli avvisi e segui le indicazioni dell\'operatore.',
     '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l13 23H2z" fill="#ffc23d" stroke-linejoin="round"/><path d="M15 11v7" stroke="#2b1700" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="22" r="1.8" fill="#2b1700"/></svg>'],
-  bad: ['Per ora no', 'Per ora non si entra in vasca. Quando si riapre lo vedi qui e in Bacheca.',
+  bad: ['Per ora no', 'Per ora non si entra in vasca. Quando si riapre lo vedi qui.',
     '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#ff5a4e"/><path d="M8 15h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>']
 };
 function renderSemaforo() {
@@ -1962,7 +1995,7 @@ function renderSemaforo() {
   let lvl, big, sub;
   if (S.bacheca.stato === 'chiusa') { lvl = 'bad'; big = 'Vasca chiusa'; sub = S.bacheca.motivo || 'Ingressi sospesi fino a nuovo avviso.'; }
   else if (a.open === false) { lvl = 'bad'; big = 'Vasca chiusa'; sub = [a.label, a.detail].filter(Boolean).join(' · '); }
-  else if (a.open === null) { lvl = 'warn'; big = 'Orari in arrivo'; sub = 'Gli orari non sono ancora pubblicati in Bacheca.'; }
+  else if (a.open === null) { lvl = 'warn'; big = 'Orari in arrivo'; sub = 'Gli orari non sono ancora pubblicati.'; }
   else if (w && w.lvl === 'bad') { lvl = 'bad'; big = 'Niente bagno per ora'; sub = 'Parametri fuori norma: trattamento dell\'acqua in corso.'; }
   else if (pres >= cap) { lvl = 'warn'; big = 'Vasca al completo'; sub = 'Riprova tra poco: ' + cap + ' persone su ' + cap + '.'; }
   else if (ng) { lvl = 'warn'; big = 'Puoi entrare, con un guasto in corso'; sub = 'Leggi l\'avviso qui sopra.'; }
@@ -2059,7 +2092,7 @@ function renderHome() {
   $('#home-info').innerHTML = `<div class="tile-top"><span class="lbl">Orari</span>${pill(a.lvl, a.label)}</div>
     ${haOrari(b) ? `<div class="orari">${row('Lunedì – venerdì', fe, !oggiWe)}${row(b.festivi !== false ? 'Sabato, domenica e festivi' : 'Sabato e domenica', we, oggiWe)}</div>` : '<div class="tile-val" style="font-size:1.35rem">Orari non ancora pubblicati</div>'}
     ${note ? `<div class="small muted">${esc(note)}</div>` : ''}
-    <span class="small muted st">Modifica in <a href="#bacheca">Bacheca</a>.</span>`;
+    <span class="small muted ad">Modifica in <a href="#info">Info piscina</a>.</span>`;
 
   renderMeteo();
 
@@ -2157,10 +2190,10 @@ async function uploadImage(file) {
 function renderStaffHome() {
   const c = S.cfg, last = S.letture[0], alerts = [];
   if (S.loaded.letture) {
-    if (!last) alerts.push(['warn', 'Nessuna misurazione registrata. <a href="#ordinaria">Inserisci la prima</a>.']);
+    if (!last) alerts.push(['warn', 'Nessuna misurazione registrata. <a href="#manutenzione">Inserisci la prima</a>.']);
     else {
       const hrs = (Date.now() - new Date(last.ts)) / 36e5;
-      if (hrs > c.oreMax) alerts.push(['warn', `Ultima misurazione ${Math.floor(hrs)} ore fa. <a href="#ordinaria">Registra una nuova misura</a>.`]);
+      if (hrs > c.oreMax) alerts.push(['warn', `Ultima misurazione ${Math.floor(hrs)} ore fa. <a href="#manutenzione">Registra una nuova misura</a>.`]);
       suggerimenti(last).filter(s => s[0] !== 'ok').forEach(s => alerts.push(s));
     }
   }
@@ -2168,20 +2201,19 @@ function renderStaffHome() {
   const apx = apertura();
   if (apx.open === false && presCount() > 0) alerts.push(['bad', `${presCount()} person${presCount() === 1 ? 'a risulta' : 'e risultano'} in piscina a piscina chiusa. <a href="#ingressi">Controlla</a>`]);
   consigliMeteo().filter(x => x[0] !== 'ok').forEach(([l, t]) => alerts.push([l, 'Meteo: ' + esc(t)]));
-  if (!haOrari(S.bacheca) && S.loaded.bacheca) alerts.push(['warn', 'Orari di apertura non pubblicati: i condomini non li vedono. <a href="#bacheca">Pubblica gli orari</a>']);
+  if (!haOrari(S.bacheca) && S.loaded.bacheca) alerts.push(['warn', 'Orari di apertura non pubblicati: i condomini non li vedono. <a href="#info">Pubblica gli orari</a>']);
   const buchi = scoperto(new Date());
-  if (S.loaded.turni && buchi.length) alerts.push(['warn', `Oggi nessun bagnino di turno ${buchi.map(x => `dalle ${hm(x[0])} alle ${hm(x[1])}`).join(' e ')}. <a href="#turni">Turni</a>`]);
+  if (S.loaded.turni && buchi.length) alerts.push(['warn', `Oggi nessun bagnino di turno ${buchi.map(x => `dalle ${hm(x[0])} alle ${hm(x[1])}`).join(' e ')}. <a href="#bagnini">Bagnini</a>`]);
   let tot = 0, ok = 0; const sosp = S.famiglie.filter(f => f.sospesa).length;
   S.famiglie.forEach(f => (f.membri || []).forEach(m => { tot++; if (eligibility(f, m).lvl !== 'bad') ok++; }));
-  guastiAperti().forEach(g => alerts.push(['bad', `Guasto aperto: <strong>${esc(g.categoria)}</strong> · ${esc(g.testo)} <a href="#bacheca">Gestisci</a>`]));
+  guastiAperti().forEach(g => alerts.push(['bad', `Guasto aperto: <strong>${esc(g.categoria)}</strong> · ${esc(g.testo)} <a href="#avvisi">Gestisci</a>`]));
   if (sosp) alerts.push(['warn', `${sosp} famigli${sosp === 1 ? 'a sospesa' : 'e sospese'} dall'accesso. <a href="#condomini">Vedi elenco</a>`]);
   const acc = S.accessi.entries || [];
   const neg = acc.filter(x => x.esito === 'negato').length;
   if (neg) alerts.push(['warn', `${neg} tentativ${neg === 1 ? 'o' : 'i'} di ingresso negat${neg === 1 ? 'o' : 'i'} oggi. <a href="#ingressi">Registro</a>`]);
 
-  $('#home-staff-tiles').innerHTML = `
+  $('#acc-sum').innerHTML = `
     <div class="tile"><span class="lbl">Ingressi di oggi</span><div class="tile-val">${acc.filter(x => x.esito !== 'negato').length}</div><div class="small muted">${neg} negati · ${acc.filter(x => x.esito === 'ospite').length} ospiti</div></div>
-    <div class="tile">${tileTurno()}</div>
     <div class="tile"><span class="lbl">Condomini abilitati</span><div class="tile-val">${ok}<small> / ${tot}</small></div><div class="small muted">${S.famiglie.length} famiglie${sosp ? ' · ' + sosp + ' sospese' : ''}</div></div>`;
   const order = { bad: 0, warn: 1, ok: 2 };
   alerts.sort((a, b) => order[a[0]] - order[b[0]]);
@@ -2204,7 +2236,8 @@ function renderManSum() {
   $('#mn-sum').innerHTML = `<div class="tile">${t1}</div>
     <div class="tile"><div class="tile-top"><span class="lbl">Ultimi 7 giorni</span>${giorni < 7 ? pill('warn', (7 - giorni) + ' giorn' + (7 - giorni === 1 ? 'o' : 'i') + ' senza misure') : pill('ok', 'Ogni giorno')}</div>
       <div class="tile-val">${rec.length}<small> misure</small></div><div class="small muted">${rec.filter(l => (l.prodotti || []).length).length} con prodotti aggiunti</div></div>
-    <div class="tile">${tileTurno()}</div>`;
+    <div class="tile"><span class="lbl">Limiti di riferimento</span><div class="tile-val" style="font-size:1.4rem">pH ${fmt(S.cfg.phMin)}–${fmt(S.cfg.phMax)}</div><div class="small muted">Cloro libero ${fmt(S.cfg.clMin, 2)}–${fmt(S.cfg.clMax, 2)} mg/l<span class="ad"> · <a href="#impostazioni">Modifica</a></span></div></div>`;
+  $('#bg-sum').innerHTML = `<div class="tile">${tileTurno()}</div>`;
 }
 function formValues() {
   return { ph: $('#or-ph').value, cloro: $('#or-cl').value, cloroComb: $('#or-cc').value, tAcqua: $('#or-ta').value };
@@ -2361,7 +2394,7 @@ function renderIngressi() {
   const c = S.cfg, pres = presenti(), full = pres.length >= c.capienza;
   const ap = apertura();
   $('#acc-cap').innerHTML = S.bacheca.stato === 'chiusa'
-    ? `${pill('bad', 'Piscina chiusa')} <span style="color:var(--bad)">Gli ingressi sono sospesi. Riapri dalla Bacheca.</span>`
+    ? `${pill('bad', 'Piscina chiusa')} <span style="color:var(--bad)">Gli ingressi sono sospesi finché la piscina non viene riaperta.</span>`
     : ap.open === false ? `${pill('warn', ap.label)} <span style="color:var(--warn)">Fuori orario${ap.detail ? ' (' + esc(ap.detail.toLowerCase()) + ')' : ''}: registra solo ingressi autorizzati dall'amministratore.</span> ${pill('neutral', `${pres.length} / ${c.capienza} presenti`)}`
     : `${pill(full ? 'bad' : pres.length / c.capienza >= .85 ? 'warn' : 'ok', `${pres.length} / ${c.capienza} presenti`)}${full ? ' <span style="color:var(--bad)">Capienza raggiunta: nuovi ingressi bloccati.</span>' : ''}`;
   renderRicerca(); renderTes();
@@ -2645,7 +2678,7 @@ function tileTurno() {
   const buchi = scoperto(new Date());
   return `<div class="tile-top"><span class="lbl">Di turno oggi</span>${!S.loaded.turni ? '' : buchi.length ? pill('warn', 'Ore scoperte') : oggi.length ? pill('ok', 'Coperto') : ''}</div>
     <div class="tile-val" style="font-size:1.5rem">${oggi.length ? esc([...new Set(oggi.map(t => t.bagnino))].join(', ')) : 'Nessuno'}</div>
-    <div class="small muted">${ora.length ? 'Adesso: ' + esc(ora.join(', ')) : oggi.length ? 'Nessuno di turno in questo momento' : 'Aggiungi i turni in Manutenzione'}</div>`;
+    <div class="small muted">${ora.length ? 'Adesso: ' + esc(ora.join(', ')) : oggi.length ? 'Nessuno di turno in questo momento' : 'Nessun turno scritto per oggi'}</div>`;
 }
 function renderTurni() {
   const box = $('#tu-list'); if (!box) return;
@@ -2766,6 +2799,7 @@ const dec = v => isNum(v) ? String(v).replace('.', ',') : '';
 /* ---------- eventi ---------- */
 document.addEventListener('click', async ev => {
   if (ev.target.id === 'altro') { apriAltro(false); return; }
+  if (ev.target.closest('[data-act="salva-nome"]')) { $('#imp-form').requestSubmit(); return; }
   const go = ev.target.closest('[data-go]');
   if (go) { location.hash = go.dataset.go; return; }
   const b = ev.target.closest('button[data-act]');
