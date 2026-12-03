@@ -12,8 +12,8 @@
 --   mansioni  operatori e amministratori leggono, solo gli amministratori scrivono
 --   acquisti  solo amministratori (lettura e scrittura)
 --
--- La vecchia tabella "interventi" (manutenzione straordinaria) resta com'è con i suoi dati:
--- il sito semplicemente non la usa più.
+-- La tabella "interventi" (manutenzione straordinaria) è già in schema.sql, con operatori
+-- e amministratori che leggono e scrivono: il sito la usa nella sezione Manutenzione straordinaria.
 
 -- ---------------------------------------------------------------------------
 -- Tabelle, stesso formato delle altre (id + dati JSON)
