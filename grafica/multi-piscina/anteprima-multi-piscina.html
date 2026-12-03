@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Più piscine, simulazione</title>
+<meta name="description" content="Simulazione con dati finti di come il sito gestirebbe più piscine condominiali: selettore, gestione, ruoli e dati per piscina.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Stessi colori del sito (grigio e blu notte). Il colore compare solo dove serve guardare. */
+:root {
+  --bg: #e6eaee; --surface: #ffffff; --surface-2: #f3f5f7;
+  --fg: #17212c; --muted: #5b6774; --line: rgba(23, 33, 44, .12);
+  --accent: #1b2d42; --accent-2: #46627f; --accent-fg: #ffffff; --accent-soft: rgba(70, 98, 127, .10);
+  --ok: #2b7a56; --ok-soft: #e3efe8; --warn: #9a6400; --warn-soft: #f6ecd8; --bad: #b23b2c; --bad-soft: #f6e2df;
+  --side-fg: #d9dfe6; --side-muted: #8793a1; --side-active: #e8ecf0; --side-active-fg: #17212c;
+  --punto: #5bbfc6; --sim: #7a4fd1; --sim-soft: #efe9fb;
+  --shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 2px 4px rgba(20,30,42,.05), 0 16px 32px -14px rgba(20,30,42,.24);
+  --font-display: "Sofia Sans Condensed", "Avenir Next Condensed", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 18px; --r-sm: 11px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319; --surface: #1c242e; --surface-2: #161d26;
+    --fg: #e4e8ec; --muted: #9aa5b1; --line: rgba(180, 196, 214, .13);
+    --accent: #c8d4e0; --accent-2: #8aa4bf; --accent-fg: #111820; --accent-soft: rgba(138, 164, 191, .12);
+    --ok: #6cc79a; --ok-soft: #15291f; --warn: #e5b65a; --warn-soft: #30260f; --bad: #f08a7d; --bad-soft: #3a1b18;
+    --side-active: #c8d4e0; --side-active-fg: #111820; --sim: #b79cf5; --sim-soft: #251b3a;
+    --shadow: 0 1px 0 rgba(200,215,232,.07) inset, 0 2px 4px rgba(0,0,0,.25), 0 18px 36px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1319; --surface: #1c242e; --surface-2: #161d26;
+  --fg: #e4e8ec; --muted: #9aa5b1; --line: rgba(180, 196, 214, .13);
+  --accent: #c8d4e0; --accent-2: #8aa4bf; --accent-fg: #111820; --accent-soft: rgba(138, 164, 191, .12);
+  --ok: #6cc79a; --ok-soft: #15291f; --warn: #e5b65a; --warn-soft: #30260f; --bad: #f08a7d; --bad-soft: #3a1b18;
+  --side-active: #c8d4e0; --side-active-fg: #111820; --sim: #b79cf5; --sim-soft: #251b3a;
+  --shadow: 0 1px 0 rgba(200,215,232,.07) inset, 0 2px 4px rgba(0,0,0,.25), 0 18px 36px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; letter-spacing: -.005em; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); font-weight: 800; }
+h3 { font-size: 1.22rem; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: .84rem; }
+td, .num { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Barra della simulazione: non fa parte del sito, serve a cambiare chi guarda */
+.simbar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 18px; background: var(--sim-soft); border-bottom: 1px solid color-mix(in srgb, var(--sim) 30%, transparent); font-size: .86rem; }
+.simbar b { color: var(--sim); font-weight: 700; letter-spacing: .02em; }
+.simbar .who { display: flex; gap: 6px; flex-wrap: wrap; }
+.simbar .who button { border: 1px solid color-mix(in srgb, var(--sim) 35%, transparent); background: transparent; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--fg); }
+.simbar .who button[aria-pressed="true"] { background: var(--sim); color: #fff; border-color: var(--sim); }
+.simbar .note { margin-left: auto; color: var(--muted); }
+
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: calc(100vh - 44px); }
+.side { position: sticky; top: 44px; height: calc(100vh - 44px); display: flex; flex-direction: column; gap: 22px; padding: 22px 16px; color: var(--side-fg);
+  background: radial-gradient(120% 50% at 0% 0%, rgba(110,140,170,.22) 0%, transparent 60%), linear-gradient(180deg, #1b2735, #10171f); }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand svg { width: 42px; height: 42px; flex: none; }
+.brand h1 { font-size: 1.25rem; color: #fff; }
+.brand .sub { display: block; font-size: .76rem; color: var(--side-muted); font-family: var(--font-body); font-weight: 400; margin-top: 2px; }
+
+/* Selettore piscina */
+.picker { position: relative; }
+.picker > button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; text-align: left; }
+.picker > button:hover { background: rgba(255,255,255,.1); }
+.picker > button[disabled] { cursor: default; opacity: 1; }
+.picker .sw { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.picker .lbl { flex: 1; min-width: 0; }
+.picker .lbl small { display: block; color: var(--side-muted); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.picker .lbl span { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker .chev { opacity: .7; }
+.menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; background: #1f2a37; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+.menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--side-fg); cursor: pointer; text-align: left; }
+.menu button:hover, .menu button[aria-current="true"] { background: rgba(255,255,255,.08); color: #fff; }
+.menu .sep { height: 1px; background: rgba(255,255,255,.1); margin: 5px 4px; }
+.menu small { margin-left: auto; color: var(--side-muted); }
+
+nav.tabs { display: flex; flex-direction: column; gap: 3px; }
+.nav-grp { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #7a8796; margin: 10px 12px 4px; }
+nav.tabs a { position: relative; display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 11px; color: var(--side-fg); text-decoration: none; font-weight: 500; font-size: .93rem; cursor: pointer; }
+nav.tabs a:hover { background: rgba(255,255,255,.06); }
+nav.tabs a[aria-current="page"] { background: var(--side-active); color: var(--side-active-fg); font-weight: 600; }
+nav.tabs a[aria-current="page"]::before { content: ""; position: absolute; left: -6px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--punto); }
+nav.tabs svg { width: 19px; height: 19px; flex: none; }
+.side-foot { margin-top: auto; padding: 12px; border-radius: 13px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); font-size: .82rem; }
+.side-foot .role { color: var(--side-muted); font-size: .75rem; }
+
+main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.head p { margin-top: 6px; color: var(--muted); max-width: 70ch; }
+.kicker { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.kicker .sw { width: 10px; height: 10px; border-radius: 3px; }
+
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
+.card h3 { margin-bottom: 10px; }
+.card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.card .top h3 { margin: 0; }
+.tile small { display: block; color: var(--muted); font-size: .8rem; }
+.tile .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.tile .num span { font-size: 1rem; color: var(--muted); font-weight: 600; margin-left: 2px; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.sim { background: var(--sim-soft); color: var(--sim); }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.dot.ok { background: #2fa86b; } .dot.warn { background: #e0a21a; } .dot.bad { background: #e0493b; }
+
+.list { display: flex; flex-direction: column; }
+.list .it { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); }
+.list .it:first-child { border-top: 0; padding-top: 2px; }
+.list .it .main { flex: 1; min-width: 0; }
+.list .it .main b { font-weight: 600; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 11px; padding: 8px 14px; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.btn:hover { background: var(--surface-2); }
+.btn.pri { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.sm { padding: 5px 10px; font-size: .8rem; }
+.btn:focus-visible, nav.tabs a:focus-visible, .picker button:focus-visible { outline: 2px solid var(--punto); outline-offset: 2px; }
+
+.lock { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px dashed var(--line); color: var(--muted); font-size: .9rem; }
+
+/* Gestione piscine */
+.pools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.pool { position: relative; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 16px 14px; box-shadow: var(--shadow); color: var(--fg); }
+.pool:hover { border-color: var(--accent-2); }
+.pool[aria-pressed="true"] { outline: 2px solid var(--accent-2); }
+.pool .band { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: var(--r) 0 0 var(--r); }
+.pool h3 { font-size: 1.15rem; margin-bottom: 2px; }
+.pool .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.pool.new { display: flex; align-items: center; justify-content: center; gap: 8px; border-style: dashed; box-shadow: none; color: var(--muted); font-weight: 600; min-height: 120px; background: transparent; }
+
+form.edit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+form.edit .full { grid-column: 1 / -1; }
+form.edit label { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+form.edit input, form.edit select, form.edit textarea { font-weight: 400; font-size: .93rem; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); width: 100%; }
+form.edit textarea { min-height: 96px; resize: vertical; }
+.swatches { display: flex; gap: 8px; }
+.swatches button { width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+.swatches button[aria-pressed="true"] { border-color: var(--fg); }
+.hours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.hours div { text-align: center; padding: 7px 2px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); font-size: .78rem; }
+.hours div b { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; }
+.hours div.off { opacity: .5; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; grid-column: 1 / -1; }
+
+pre.sql { margin: 0; padding: 14px 16px; border-radius: var(--r-sm); background: #10171f; color: #d9e2ea; font-size: .8rem; line-height: 1.6; overflow-x: auto; }
+pre.sql .c { color: #7f8fa0; } pre.sql .k { color: #8fd3d8; } pre.sql .s { color: #f0c27a; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--accent); color: var(--accent-fg); padding: 10px 16px; border-radius: 12px; font-size: .88rem; font-weight: 600; box-shadow: var(--shadow); z-index: 80; }
+
+@media (max-width: 1020px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .app { display: block; }
+  .side { position: static; height: auto; padding: 14px 16px; gap: 12px; }
+  .side-foot { display: none; }
+  nav.tabs { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 2px; scrollbar-width: none; }
+  nav.tabs .nav-grp { display: none; }
+  nav.tabs a { flex: none; padding: 7px 12px; font-size: .86rem; }
+  nav.tabs a[aria-current="page"]::before { display: none; }
+  main { padding: 20px 16px 60px; }
+  .g2, .g3 { grid-template-columns: minmax(0, 1fr); }
+  form.edit { grid-template-columns: minmax(0, 1fr); }
+  .simbar { padding: 8px 16px; }
+  .simbar .note { display: none; }
+}
+@media (max-width: 480px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile .num { font-size: 1.6rem; } .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<div class="simbar" role="region" aria-label="Simulazione">
+  <b>SIMULAZIONE</b>
+  <span>Guarda come:</span>
+  <div class="who" id="who"></div>
+  <span class="note">Dati finti. L'app vera non è cambiata.</span>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#e8ecf0"/><path d="M12 30V17l8-5 8 5v13" fill="#1b2d42"/><rect x="15" y="18" width="3" height="3" rx=".6" fill="#ffd36b"/><rect x="22" y="18" width="3" height="3" rx=".6" fill="#ffd36b"/><rect x="15" y="23" width="3" height="3" rx=".6" fill="#ffd36b"/><rect x="22" y="23" width="3" height="3" rx=".6" fill="#ffd36b"/><rect x="9" y="31" width="30" height="8" rx="3" fill="#5bbfc6"/><path d="M11 35c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0 4 1.5 6 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="35" cy="14" r="4" fill="#e3a24a"/></svg>
+      <h1>Piscine<span class="sub">del condominio</span></h1>
+    </div>
+    <div class="picker" id="picker"></div>
+    <nav class="tabs" id="nav" aria-label="Sezioni"></nav>
+    <div class="side-foot" id="foot"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===================== Dati finti ===================== */
+const COLORI = ['#3a8fd6', '#2b9a7a', '#d4823a', '#8a5bd1', '#c94a6a'];
+const GIORNI = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+let piscine = [
+  { id: 'aurora', nome: 'Residenza Aurora', indirizzo: 'Via dei Platani 12', citta: 'Milano', lat: 45.464, lon: 9.190, colore: COLORI[0],
+    stato: 'aperta', apertura: '1 giugno', chiusura: '15 settembre', orari: ['10–19', '10–19', '10–19', '10–19', '10–20', '9–20', '9–20'],
+    max: 40, regole: 'Doccia prima di entrare.\nBambini sotto i 12 anni accompagnati.\nVietato il vetro a bordo vasca.\nSilenzio dalle 13 alle 15.',
+    meteo: { t: 27, desc: 'Sereno', vento: 8, uv: 7, pioggia: 0 }, acqua: { cloro: 1.2, ph: 7.3, temp: 26 }, presenti: 18 },
+  { id: 'pini', nome: 'Condominio I Pini', indirizzo: 'Viale Lombardia 88', citta: 'Monza', lat: 45.584, lon: 9.274, colore: COLORI[1],
+    stato: 'aperta', apertura: '8 giugno', chiusura: '8 settembre', orari: ['chiuso', '11–19', '11–19', '11–19', '11–19', '10–19', '10–19'],
+    max: 25, regole: 'Ingresso solo con tessera.\nMassimo 2 ospiti per famiglia.\nCuffia obbligatoria.',
+    meteo: { t: 25, desc: 'Poco nuvoloso', vento: 12, uv: 6, pioggia: 10 }, acqua: { cloro: 0.6, ph: 7.7, temp: 25 }, presenti: 9 },
+  { id: 'tigli', nome: 'Parco dei Tigli', indirizzo: 'Via Moroni 5', citta: 'Bergamo', lat: 45.698, lon: 9.670, colore: COLORI[2],
+    stato: 'chiusa', apertura: '15 giugno', chiusura: '31 agosto', orari: ['10–18', '10–18', '10–18', '10–18', '10–18', '10–19', '10–19'],
+    max: 30, regole: 'Doccia prima di entrare.\nVietato tuffarsi dal lato corto.\nAnimali non ammessi.',
+    meteo: { t: 23, desc: 'Temporale in arrivo', vento: 24, uv: 3, pioggia: 70 }, acqua: { cloro: 1.0, ph: 7.4, temp: 24 }, presenti: 0 }
+];
+const TURNI = [
+  { p: 'aurora', giorno: 'Oggi', ore: '10–14', chi: 'Luca Bianchi', ruolo: 'Bagnino' },
+  { p: 'aurora', giorno: 'Oggi', ore: '14–19', chi: 'Sara Colombo', ruolo: 'Bagnina' },
+  { p: 'aurora', giorno: 'Domani', ore: '10–19', chi: 'Luca Bianchi', ruolo: 'Bagnino' },
+  { p: 'pini', giorno: 'Oggi', ore: '11–19', chi: 'Marco Ferri', ruolo: 'Bagnino' },
+  { p: 'pini', giorno: 'Domani', ore: '11–15', chi: 'Giulia Riva', ruolo: 'Bagnina' },
+  { p: 'tigli', giorno: 'Sabato', ore: '10–19', chi: 'Andrea Galli', ruolo: 'Bagnino' }
+];
+const MANUT = [
+  { p: 'aurora', cosa: 'Misura cloro e pH', quando: 'Oggi 9:30', chi: 'Paolo (operatore)', stato: 'fatto' },
+  { p: 'aurora', cosa: 'Sostituzione pompa di ricircolo', quando: 'Da fare, entro venerdì', chi: 'Idrotecnica Srl', stato: 'da fare', costo: 'Preventivo 1.250 €' },
+  { p: 'pini', cosa: 'Misura cloro e pH', quando: 'Oggi 10:10', chi: 'Elena (operatrice)', stato: 'fuori limite' },
+  { p: 'pini', cosa: 'Pulizia filtri a sabbia', quando: 'In corso', chi: 'AcquaPiù', stato: 'in corso', costo: '380 €' },
+  { p: 'tigli', cosa: 'Riverniciatura bordo vasca', quando: 'Completato il 2 dicembre', chi: 'Edil Tigli', stato: 'fatto', costo: '2.100 €' }
+];
+const SEGN = [
+  { p: 'aurora', cosa: 'Doccia esterna perde acqua', da: 'Fam. Rossi, scala B', quando: 'Ieri', stato: 'aperta' },
+  { p: 'aurora', cosa: 'Ombrellone n. 4 rotto', da: 'Fam. Verdi, scala A', quando: '3 giorni fa', stato: 'risolta' },
+  { p: 'pini', cosa: 'Cancello si chiude male', da: 'Fam. Neri', quando: 'Oggi', stato: 'aperta' },
+  { p: 'tigli', cosa: 'Luce spogliatoio spenta', da: 'Operatore', quando: 'Lunedì', stato: 'in lavorazione' }
+];
+let persone = [
+  { nome: 'Alessandro', email: 'admin@esempio.it', ruolo: 'admin', piscine: ['*'] },
+  { nome: 'Paolo Greco', email: 'paolo@esempio.it', ruolo: 'operatore', piscine: ['aurora'] },
+  { nome: 'Elena Fontana', email: 'elena@esempio.it', ruolo: 'operatore', piscine: ['pini', 'tigli'] },
+  { nome: 'Famiglia Rossi', email: 'rossi@esempio.it', ruolo: 'condomino', piscine: ['aurora'] },
+  { nome: 'Famiglia Neri', email: 'neri@esempio.it', ruolo: 'condomino', piscine: ['pini'] }
+];
+const PROFILI = [
+  { id: 'admin', label: 'Amministratore generale', persona: 0 },
+  { id: 'op1', label: 'Operatore (Aurora)', persona: 1 },
+  { id: 'op2', label: 'Operatrice (Pini + Tigli)', persona: 2 },
+  { id: 'cond', label: 'Condomino (Aurora)', persona: 3 }
+];
+
+/* ===================== Stato ===================== */
+let profilo = 'admin';
+let corrente = '*';       // '*' = tutte le piscine (solo admin)
+let sezione = 'panoramica';
+let menuAperto = false;
+let inModifica = null;    // id piscina in modifica, 'nuova', o null
+
+const io = () => persone[PROFILI.find(p => p.id === profilo).persona];
+const ruolo = () => io().ruolo;
+const visibili = () => io().piscine.includes('*') ? piscine : piscine.filter(p => io().piscine.includes(p.id));
+const piscina = id => piscine.find(p => p.id === id);
+const nomeRuolo = r => ({ admin: 'Amministratore generale', operatore: 'Operatore', condomino: 'Condomino' })[r];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const SEZIONI = [
+  { id: 'panoramica', label: 'Tutte le piscine', grp: 'Generale', ruoli: ['admin'], icon: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>' },
+  { id: 'home', label: 'Home', grp: 'Piscina', ruoli: ['admin', 'operatore', 'condomino'], icon: '<path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/>' },
+  { id: 'turni', label: 'Turni bagnini', grp: 'Piscina', ruoli: ['admin', 'operatore'], icon: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' },
+  { id: 'manut', label: 'Manutenzione', grp: 'Piscina', ruoli: ['admin', 'operatore'], icon: '<path d="M14 6a4 4 0 0 0-5 5l-5 5 3 3 5-5a4 4 0 0 0 5-5l-2 2-3-3z"/>' },
+  { id: 'segn', label: 'Segnalazioni', grp: 'Piscina', ruoli: ['admin', 'operatore', 'condomino'], icon: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>' },
+  { id: 'gestione', label: 'Gestione piscine', grp: 'Amministrazione', ruoli: ['admin'], icon: '<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/>' },
+  { id: 'persone', label: 'Persone e ruoli', grp: 'Amministrazione', ruoli: ['admin'], icon: '<circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="8" r="2.5"/><path d="M16 13.5c3 0 5 2 5 4.5"/>' },
+  { id: 'schema', label: 'Come cambia il database', grp: 'Per chi sviluppa', ruoli: ['admin'], icon: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5"/>' }
+];
+
+/* ===================== Disegno ===================== */
+function render() {
+  const sez = SEZIONI.find(s => s.id === sezione);
+  if (!sez || !sez.ruoli.includes(ruolo())) sezione = ruolo() === 'admin' ? 'panoramica' : 'home';
+  if (corrente !== '*' && !visibili().some(p => p.id === corrente)) corrente = visibili()[0].id;
+  if (corrente === '*' && ruolo() !== 'admin') corrente = visibili()[0].id;
+  // Le sezioni di una piscina richiedono una piscina scelta: con "tutte", l'admin vede la panoramica
+  if (corrente === '*' && ['home', 'turni', 'manut', 'segn'].includes(sezione)) sezione = 'panoramica';
+  drawWho(); drawPicker(); drawNav(); drawFoot(); drawMain();
+}
+
+function drawWho() {
+  document.getElementById('who').innerHTML = PROFILI.map(p =>
+    `<button type="button" data-prof="${p.id}" aria-pressed="${p.id === profilo}">${esc(p.label)}</button>`).join('');
+}
+
+function drawPicker() {
+  const vis = visibili();
+  const sola = vis.length === 1 && ruolo() !== 'admin';
+  const p = corrente === '*' ? null : piscina(corrente);
+  const sw = p ? `<span class="sw" style="background:${p.colore}"></span>` : `<span class="sw" style="background:conic-gradient(${piscine.map((x, i) => `${x.colore} ${i / piscine.length * 100}% ${(i + 1) / piscine.length * 100}%`).join(',')})"></span>`;
+  let html = `<button type="button" id="pickbtn" ${sola ? 'disabled' : ''} aria-haspopup="true" aria-expanded="${menuAperto}">
+    ${sw}<span class="lbl"><small>${sola ? 'La tua piscina' : 'Piscina'}</small><span>${p ? esc(p.nome) : 'Tutte le piscine'}</span></span>
+    ${sola ? '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'}
+  </button>`;
+  if (menuAperto && !sola) {
+    html += `<div class="menu" role="menu">`;
+    if (ruolo() === 'admin') html += `<button type="button" role="menuitem" data-pick="*" aria-current="${corrente === '*'}"><span class="sw" style="width:12px;height:12px;border-radius:4px;background:var(--side-muted)"></span>Tutte le piscine<small>${piscine.length}</small></button><div class="sep"></div>`;
+    html += vis.map(x => `<button type="button" role="menuitem" data-pick="${x.id}" aria-current="${corrente === x.id}"><span class="sw" style="width:12px;height:12px;border-radius:4px;background:${x.colore}"></span>${esc(x.nome)}<small>${esc(x.citta)}</small></button>`).join('');
+    if (ruolo() === 'admin') html += `<div class="sep"></div><button type="button" role="menuitem" data-nuova>＋ Aggiungi piscina</button>`;
+    html += `</div>`;
+  }
+  document.getElementById('picker').innerHTML = html;
+}
+
+function drawNav() {
+  let html = '', grp = '';
+  for (const s of SEZIONI) {
+    if (!s.ruoli.includes(ruolo())) continue;
+    if (corrente === '*' && ['home', 'turni', 'manut', 'segn'].includes(s.id)) continue;
+    if (s.grp !== grp) { grp = s.grp; html += `<div class="nav-grp">${grp}</div>`; }
+    html += `<a data-sez="${s.id}" tabindex="0" ${s.id === sezione ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${s.icon}</svg><span>${s.label}</span></a>`;
+  }
+  document.getElementById('nav').innerHTML = html;
+}
+
+function drawFoot() {
+  const me = io();
+  const nomi = me.piscine.includes('*') ? 'tutte le piscine' : me.piscine.map(id => piscina(id)?.nome || id).join(', ');
+  document.getElementById('foot').innerHTML = `<div><b>${esc(me.nome)}</b></div><div class="role">${nomeRuolo(me.ruolo)} · vede ${esc(nomi)}</div>`;
+}
+
+const kicker = p => `<div class="kicker"><span class="sw" style="background:${p.colore}"></span>${esc(p.nome)} · ${esc(p.citta)}</div>`;
+const statoPill = s => s === 'aperta' ? '<span class="pill ok"><span class="dot ok"></span>Aperta</span>' : '<span class="pill bad"><span class="dot bad"></span>Chiusa</span>';
+function acquaStato(a) {
+  const fuori = a.cloro < 0.8 || a.cloro > 1.5 || a.ph < 7.0 || a.ph > 7.6;
+  return fuori ? '<span class="pill warn"><span class="dot warn"></span>Da controllare</span>' : '<span class="pill ok"><span class="dot ok"></span>Acqua a posto</span>';
+}
+const statoLav = s => ({ 'fatto': 'ok', 'risolta': 'ok', 'da fare': '', 'in corso': 'warn', 'in lavorazione': 'warn', 'aperta': 'bad', 'fuori limite': 'bad' })[s];
+
+function drawMain() {
+  const m = document.getElementById('main');
+  const p = corrente === '*' ? null : piscina(corrente);
+  const r = ruolo();
+  if (sezione === 'panoramica') {
+    const tot = piscine.reduce((a, x) => a + x.presenti, 0);
+    const aperte = SEGN.filter(s => s.stato !== 'risolta').length;
+    const lavori = MANUT.filter(x => x.stato === 'da fare' || x.stato === 'in corso').length;
+    m.innerHTML = `
+      <div class="head"><div><h2>Tutte le piscine</h2><p>Solo l'amministratore generale vede questa pagina: un colpo d'occhio su ogni piscina. Tocca una piscina per entrarci.</p></div>
+        <button class="btn pri" data-sez-go="gestione">Gestisci piscine</button></div>
+      <div class="grid g4">
+        <div class="card tile"><small>Piscine</small><div class="num">${piscine.length}</div></div>
+        <div class="card tile"><small>Persone in vasca ora</small><div class="num">${tot}</div></div>
+        <div class="card tile"><small>Segnalazioni aperte</small><div class="num">${aperte}</div></div>
+        <div class="card tile"><small>Lavori in corso o da fare</small><div class="num">${lavori}</div></div>
+      </div>
+      <div class="card scroll"><table class="tbl"><thead><tr><th>Piscina</th><th>Stato</th><th>Acqua</th><th>Meteo</th><th>Presenti</th><th>Segnalazioni</th></tr></thead><tbody>
+        ${piscine.map(x => `<tr style="cursor:pointer" data-pick-row="${x.id}">
+          <td><b style="display:inline-flex;align-items:center;gap:8px"><span class="sw" style="width:10px;height:10px;border-radius:3px;background:${x.colore};display:inline-block"></span>${esc(x.nome)}</b><div class="muted small">${esc(x.indirizzo)}, ${esc(x.citta)}</div></td>
+          <td>${statoPill(x.stato)}</td>
+          <td>${acquaStato(x.acqua)}<div class="muted small">Cloro ${x.acqua.cloro} · pH ${x.acqua.ph}</div></td>
+          <td>${x.meteo.t}° ${esc(x.meteo.desc)}<div class="muted small">${esc(x.citta)}</div></td>
+          <td class="num">${x.presenti} / ${x.max}</td>
+          <td class="num">${SEGN.filter(s => s.p === x.id && s.stato !== 'risolta').length}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    return;
+  }
+  if (sezione === 'home') {
+    const oggi = (new Date().getDay() + 6) % 7;
+    m.innerHTML = `
+      <div class="head"><div>${kicker(p)}<h2>${esc(p.nome)}</h2><p>${esc(p.indirizzo)}, ${esc(p.citta)} · stagione dal ${esc(p.apertura)} al ${esc(p.chiusura)}</p></div>${statoPill(p.stato)}</div>
+      <div class="grid g4">
+        <div class="card tile"><small>Meteo a ${esc(p.citta)}</small><div class="num">${p.meteo.t}<span>°C</span></div><div class="small muted">${esc(p.meteo.desc)} · pioggia ${p.meteo.pioggia}%</div></div>
+        <div class="card tile"><small>Acqua</small><div class="num">${p.acqua.temp}<span>°C</span></div><div class="small muted">Cloro ${p.acqua.cloro} · pH ${p.acqua.ph}</div></div>
+        <div class="card tile"><small>In vasca ora</small><div class="num">${p.presenti}<span>/ ${p.max}</span></div><div class="small muted">Massimo deciso per questa piscina</div></div>
+        <div class="card tile"><small>Oggi</small><div class="num">${p.orari[oggi] === 'chiuso' ? 'Chiuso' : esc(p.orari[oggi])}</div><div class="small muted">Orario di ${GIORNI[oggi].toLowerCase()}</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>Orari della settimana</h3><div class="hours">${p.orari.map((o, i) => `<div class="${o === 'chiuso' ? 'off' : ''}"><b>${GIORNI[i]}</b>${esc(o)}</div>`).join('')}</div>
+          <p class="small muted" style="margin-top:10px">Ogni piscina ha i suoi orari: l'amministratore li cambia da «Gestione piscine».</p></div>
+        <div class="card"><h3>Regolamento</h3><div class="list">${p.regole.split('\n').filter(Boolean).map(x => `<div class="it"><span class="dot" style="background:${p.colore};margin-top:8px"></span><div class="main">${esc(x)}</div></div>`).join('')}</div></div>
+      </div>
+      <p class="small muted">Il meteo viene dalla posizione di questa piscina (${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}). Nell'app vera arriverebbe da Open-Meteo come oggi, ma per ogni piscina.</p>`;
+    return;
+  }
+  if (sezione === 'turni') {
+    const t = TURNI.filter(x => x.p === p.id);
+    m.innerHTML = `<div class="head"><div>${kicker(p)}<h2>Turni bagnini</h2><p>Solo i turni di questa piscina. Cambiando piscina in alto cambiano anche i turni.</p></div>${r === 'admin' ? '<button class="btn pri" data-finto>＋ Nuovo turno</button>' : ''}</div>
+      <div class="card scroll"><table class="tbl"><thead><tr><th>Quando</th><th>Ore</th><th>Chi</th><th>Mansione</th></tr></thead><tbody>
+      ${t.map(x => `<tr><td>${x.giorno}</td><td class="num">${x.ore}</td><td><b>${esc(x.chi)}</b></td><td>${x.ruolo}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nessun turno</td></tr>'}
+      </tbody></table></div>
+      ${r === 'operatore' ? '<div class="lock">🔒 L\'operatore consulta i turni ma non li modifica, come oggi.</div>' : ''}`;
+    return;
+  }
+  if (sezione === 'manut') {
+    const t = MANUT.filter(x => x.p === p.id);
+    m.innerHTML = `<div class="head"><div>${kicker(p)}<h2>Manutenzione</h2><p>Misure dell'acqua e lavori delle ditte di questa piscina. I limiti di cloro e pH si possono impostare piscina per piscina.</p></div><button class="btn pri" data-finto>＋ Registra</button></div>
+      <div class="grid g3">
+        <div class="card tile"><small>Cloro libero</small><div class="num">${p.acqua.cloro}<span>mg/l</span></div>${acquaStato(p.acqua)}</div>
+        <div class="card tile"><small>pH</small><div class="num">${p.acqua.ph}</div><div class="small muted">Limiti 7,0 – 7,6</div></div>
+        <div class="card tile"><small>Temperatura</small><div class="num">${p.acqua.temp}<span>°C</span></div></div>
+      </div>
+      <div class="card"><h3>Registro</h3><div class="list">${t.map(x => `<div class="it"><div class="main"><b>${esc(x.cosa)}</b><div class="small muted">${esc(x.quando)} · ${esc(x.chi)}${x.costo ? ' · ' + esc(x.costo) : ''}</div></div><span class="pill ${statoLav(x.stato)}">${x.stato}</span></div>`).join('')}</div></div>`;
+    return;
+  }
+  if (sezione === 'segn') {
+    const t = SEGN.filter(x => x.p === p.id);
+    m.innerHTML = `<div class="head"><div>${kicker(p)}<h2>Segnalazioni</h2><p>${r === 'condomino' ? 'Puoi segnalare un guasto della tua piscina. Le segnalazioni arrivano solo agli operatori di questa piscina.' : 'Guasti segnalati da condomini e operatori di questa piscina.'}</p></div><button class="btn pri" data-finto>＋ Segnala</button></div>
+      <div class="card"><div class="list">${t.map(x => `<div class="it"><div class="main"><b>${esc(x.cosa)}</b><div class="small muted">${esc(x.da)} · ${esc(x.quando)}</div></div><span class="pill ${statoLav(x.stato)}">${x.stato}</span></div>`).join('') || '<p class="muted">Nessuna segnalazione</p>'}</div></div>`;
+    return;
+  }
+  if (sezione === 'gestione') { drawGestione(m); return; }
+  if (sezione === 'persone') {
+    m.innerHTML = `<div class="head"><div><h2>Persone e ruoli</h2><p>Ogni persona invitata ha un ruolo e una o più piscine. L'amministratore generale le vede tutte; operatori e condomini vedono solo le loro.</p></div><button class="btn pri" data-finto>＋ Invita</button></div>
+      <div class="card scroll"><table class="tbl"><thead><tr><th>Persona</th><th>Ruolo</th><th>Piscine</th></tr></thead><tbody>
+      ${persone.map((x, i) => `<tr><td><b>${esc(x.nome)}</b><div class="small muted">${esc(x.email)}</div></td><td>${nomeRuolo(x.ruolo)}</td>
+        <td>${x.piscine.includes('*') ? '<span class="pill sim">Tutte</span>' : `<div style="display:flex;gap:6px;flex-wrap:wrap">${piscine.map(pp => `<button type="button" class="btn sm" data-toggle="${i}:${pp.id}" aria-pressed="${x.piscine.includes(pp.id)}" style="${x.piscine.includes(pp.id) ? `background:${pp.colore};color:#fff;border-color:${pp.colore}` : 'opacity:.6'}">${esc(pp.nome)}</button>`).join('')}</div>`}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="small muted">Prova: togli o aggiungi una piscina a Elena, poi in alto scegli «Operatrice (Pini + Tigli)» e guarda il selettore.</p>`;
+    return;
+  }
+  if (sezione === 'schema') { drawSchema(m); return; }
+}
+
+function drawGestione(m) {
+  const sel = inModifica === 'nuova' ? { id: '', nome: '', indirizzo: '', citta: '', lat: 45.46, lon: 9.19, colore: COLORI[piscine.length % COLORI.length], stato: 'chiusa', apertura: '', chiusura: '', orari: ['10–19', '10–19', '10–19', '10–19', '10–19', '10–19', '10–19'], max: 30, regole: '' } : piscina(inModifica);
+  m.innerHTML = `
+    <div class="head"><div><h2>Gestione piscine</h2><p>Qui l'amministratore generale crea una piscina nuova o cambia quelle esistenti. Ogni piscina ha meteo, orari, regolamento e capienza propri.</p></div></div>
+    <div class="pools">
+      ${piscine.map(x => `<button type="button" class="pool" data-edit="${x.id}" aria-pressed="${inModifica === x.id}"><span class="band" style="background:${x.colore}"></span>
+        <h3>${esc(x.nome)}</h3><div class="small muted">${esc(x.indirizzo)}, ${esc(x.citta)}</div>
+        <div class="meta">${statoPill(x.stato)}<span class="pill">${x.max} persone</span><span class="pill">${persone.filter(pp => pp.piscine.includes(x.id)).length} invitati</span></div></button>`).join('')}
+      <button type="button" class="pool new" data-edit="nuova" aria-pressed="${inModifica === 'nuova'}">＋ Aggiungi piscina</button>
+    </div>
+    ${sel ? `<div class="card">
+      <div class="top"><h3>${inModifica === 'nuova' ? 'Nuova piscina' : 'Modifica ' + esc(sel.nome)}</h3><button class="btn sm" data-chiudi>Chiudi</button></div>
+      <form class="edit" id="fpool">
+        <label>Nome<input name="nome" value="${esc(sel.nome)}" required placeholder="Es. Residenza Le Rose"></label>
+        <label>Stato<select name="stato"><option value="aperta" ${sel.stato === 'aperta' ? 'selected' : ''}>Aperta</option><option value="chiusa" ${sel.stato === 'chiusa' ? 'selected' : ''}>Chiusa</option></select></label>
+        <label>Indirizzo<input name="indirizzo" value="${esc(sel.indirizzo)}" placeholder="Via e numero"></label>
+        <label>Città (per il meteo)<input name="citta" value="${esc(sel.citta)}" placeholder="Es. Milano"></label>
+        <label>Latitudine<input name="lat" type="number" step="0.001" value="${sel.lat}"></label>
+        <label>Longitudine<input name="lon" type="number" step="0.001" value="${sel.lon}"></label>
+        <label>Apertura stagione<input name="apertura" value="${esc(sel.apertura)}" placeholder="Es. 1 giugno"></label>
+        <label>Chiusura stagione<input name="chiusura" value="${esc(sel.chiusura)}" placeholder="Es. 15 settembre"></label>
+        <label>Capienza massima<input name="max" type="number" min="1" value="${sel.max}"></label>
+        <label>Colore nel selettore<div class="swatches">${COLORI.map(c => `<button type="button" data-col="${c}" aria-pressed="${c === sel.colore}" style="background:${c}" aria-label="Colore"></button>`).join('')}</div><input type="hidden" name="colore" value="${sel.colore}"></label>
+        <div class="full"><label>Orari (lun → dom; scrivi «chiuso» per un giorno di riposo)</label>
+          <div class="hours" style="margin-top:6px">${sel.orari.map((o, i) => `<div><b>${GIORNI[i]}</b><input name="o${i}" value="${esc(o)}" style="width:100%;border:0;background:transparent;text-align:center;padding:2px 0;font-size:.8rem"></div>`).join('')}</div></div>
+        <label class="full">Regolamento (una regola per riga)<textarea name="regole">${esc(sel.regole)}</textarea></label>
+        <div class="form-actions">${inModifica !== 'nuova' ? '<button type="button" class="btn" data-finto>Archivia piscina</button>' : ''}<button class="btn pri" type="submit">${inModifica === 'nuova' ? 'Crea piscina' : 'Salva'}</button></div>
+      </form></div>` : '<div class="lock">Scegli una piscina per modificarla, o aggiungine una nuova.</div>'}`;
+}
+
+function drawSchema(m) {
+  m.innerHTML = `
+    <div class="head"><div><h2>Come cambierebbe il database</h2><p>Solo una proposta, non applicata. L'app e il database di oggi restano come sono.</p></div><span class="pill sim">Bozza</span></div>
+    <div class="grid g2">
+      <div class="card"><h3>L'idea</h3><div class="list">
+        <div class="it"><div class="main"><b>Una tabella nuova, <code>piscine</code></b><div class="small muted">Nome, indirizzo, posizione per il meteo, orari, regolamento, capienza, limiti dell'acqua. Prende il posto di «Info piscina» e di parte delle «Impostazioni».</div></div></div>
+        <div class="it"><div class="main"><b>Una colonna <code>piscina_id</code> nelle tabelle dei dati</b><div class="small muted">Avvisi, letture, interventi, accessi, famiglie, turni, mansioni, acquisti: ogni riga dice a quale piscina appartiene.</div></div></div>
+        <div class="it"><div class="main"><b>Chi vede cosa, per piscina</b><div class="small muted">Una tabella <code>utenti_piscine</code> collega ogni persona alle sue piscine. Le regole di accesso controllano ruolo <i>e</i> piscina. L'amministratore generale vede tutto.</div></div></div>
+        <div class="it"><div class="main"><b>Passaggio senza perdere niente</b><div class="small muted">Si crea la prima piscina con i dati di oggi e tutte le righe esistenti vengono assegnate a lei. Il sito continua a funzionare uguale finché non si aggiunge una seconda piscina.</div></div></div>
+      </div></div>
+      <div class="card"><h3>Bozza SQL</h3><pre class="sql"><span class="c">-- 1. Le piscine</span>
+<span class="k">create table</span> public.piscine (
+  id         text primary key,
+  nome       text not null,
+  dati       jsonb not null default <span class="s">'{}'</span>, <span class="c">-- indirizzo, lat/lon, orari, regole, limiti</span>
+  attiva     boolean not null default true,
+  aggiornato timestamptz not null default now()
+);
+
+<span class="c">-- 2. Chi può vedere quale piscina</span>
+<span class="k">create table</span> public.utenti_piscine (
+  email      text references public.utenti(email) on delete cascade,
+  piscina_id text references public.piscine(id) on delete cascade,
+  primary key (email, piscina_id)
+);
+<span class="c">-- ruolo 'admin' = amministratore generale, vede tutte</span>
+
+<span class="c">-- 3. Ogni dato appartiene a una piscina</span>
+<span class="k">alter table</span> public.avvisi     <span class="k">add column</span> piscina_id text references public.piscine(id);
+<span class="k">alter table</span> public.letture    <span class="k">add column</span> piscina_id text references public.piscine(id);
+<span class="k">alter table</span> public.interventi <span class="k">add column</span> piscina_id text references public.piscine(id);
+<span class="k">alter table</span> public.turni      <span class="k">add column</span> piscina_id text references public.piscine(id);
+<span class="c">-- … uguale per accessi, famiglie, mansioni, acquisti</span>
+
+<span class="c">-- 4. Regola di accesso, per esempio sugli avvisi</span>
+<span class="k">create function</span> public.vedo_piscina(p text) <span class="k">returns</span> boolean
+<span class="k">language</span> sql stable security definer <span class="k">as</span> $$
+  <span class="k">select</span> public.is_admin() <span class="k">or exists</span> (
+    <span class="k">select</span> 1 <span class="k">from</span> public.utenti_piscine
+    <span class="k">where</span> email = lower(auth.jwt() ->> <span class="s">'email'</span>) <span class="k">and</span> piscina_id = p)
+$$;
+<span class="k">create policy</span> avvisi_lettura <span class="k">on</span> public.avvisi <span class="k">for select</span>
+  <span class="k">using</span> (public.is_invitato() <span class="k">and</span> public.vedo_piscina(piscina_id));</pre></div>
+    </div>`;
+}
+
+/* ===================== Interazioni ===================== */
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2400); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, tr');
+  if (!t) { if (menuAperto) { menuAperto = false; drawPicker(); } return; }
+  if (t.dataset.prof) { profilo = t.dataset.prof; menuAperto = false; inModifica = null; corrente = profilo === 'admin' ? '*' : visibili()[0].id; sezione = profilo === 'admin' ? 'panoramica' : 'home'; render(); toast('Ora guardi come: ' + PROFILI.find(p => p.id === profilo).label); return; }
+  if (t.id === 'pickbtn') { menuAperto = !menuAperto; drawPicker(); return; }
+  if (t.dataset.pick) { corrente = t.dataset.pick; menuAperto = false; if (corrente !== '*' && ['panoramica'].includes(sezione)) sezione = 'home'; render(); return; }
+  if ('nuova' in t.dataset) { menuAperto = false; sezione = 'gestione'; inModifica = 'nuova'; render(); return; }
+  if (t.dataset.pickRow) { corrente = t.dataset.pickRow; sezione = 'home'; render(); return; }
+  if (t.dataset.sez) { sezione = t.dataset.sez; menuAperto = false; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.sezGo) { sezione = t.dataset.sezGo; render(); return; }
+  if (t.dataset.edit) { inModifica = t.dataset.edit; drawMain(); return; }
+  if ('chiudi' in t.dataset) { inModifica = null; drawMain(); return; }
+  if (t.dataset.col) { const f = document.getElementById('fpool'); f.colore.value = t.dataset.col; f.querySelectorAll('[data-col]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (t.dataset.toggle) {
+    const [i, id] = t.dataset.toggle.split(':'); const pp = persone[+i];
+    if (pp.piscine.includes(id)) { if (pp.piscine.length === 1) { toast('Ogni persona deve avere almeno una piscina'); return; } pp.piscine = pp.piscine.filter(x => x !== id); }
+    else pp.piscine.push(id);
+    drawMain(); drawFoot(); return;
+  }
+  if ('finto' in t.dataset) { toast('Nella simulazione questo pulsante non salva nulla'); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.sez) e.target.click(); if (e.key === 'Escape' && menuAperto) { menuAperto = false; drawPicker(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'fpool') return;
+  e.preventDefault();
+  const f = e.target, v = n => f[n].value.trim();
+  const dati = { nome: v('nome') || 'Piscina senza nome', indirizzo: v('indirizzo'), citta: v('citta') || '—', lat: +v('lat') || 0, lon: +v('lon') || 0, colore: v('colore'), stato: v('stato'),
+    apertura: v('apertura'), chiusura: v('chiusura'), max: +v('max') || 1, regole: f.regole.value, orari: GIORNI.map((_, i) => v('o' + i) || 'chiuso') };
+  if (inModifica === 'nuova') {
+    let id = dati.nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'piscina';
+    while (piscina(id)) id += '-2';
+    piscine.push({ id, ...dati, meteo: { t: 24, desc: 'Previsioni in arrivo', vento: 0, uv: 0, pioggia: 0 }, acqua: { cloro: 1.0, ph: 7.4, temp: 24 }, presenti: 0 });
+    inModifica = id; toast('Piscina creata: ora è nel selettore in alto');
+  } else { Object.assign(piscina(inModifica), dati); toast('Salvato'); }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
