@@ -931,8 +931,8 @@ body.r-admin .st-only { display: none; }
 .gruppo .sub-h { margin-bottom: 6px; }
 .lista li { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
 .lista li > span:first-child { display: flex; flex-direction: column; min-width: 0; flex: 1 1 200px; }
-.lista.acquisti li.fatto { opacity: .8; }
-.aq-dx { display: flex; align-items: center; gap: 8px; }
+.lista.acquisti li.fatto, .lista.interventi li.fatto { opacity: .8; }
+.aq-dx, .st-dx { display: flex; align-items: center; gap: 8px; }
 .lista li > .t-az { flex: 1 1 100%; justify-content: flex-start; margin-left: -8px; }
 .aq-costo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 details.aggiungi { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -1248,6 +1248,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
       <span class="nav-grp st">Ogni giorno</span>
       <a href="#ingressi" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="10" height="17" rx="1.2"/><path d="M15 5.5h3.5v15H15"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg><span>Ingressi</span></a>
       <a href="#manutenzione" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.7a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg><span>Manutenzione</span></a>
+      <a href="#straordinaria" class="st nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2a4.5 4.5 0 0 0 5.3 5.3l-9.6 9.6a2.2 2.2 0 0 1-3.1-3.1z"/><circle cx="8.3" cy="17.6" r=".6" fill="currentColor"/></svg><span>Straordinaria</span></a>
       <a href="#avvisi" class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3a1 1 0 0 0 1 1h2l5.5 4V5.5L7 9.5H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Avvisi<i class="lg"> e guasti</i></span></a>
       <span class="nav-grp st">Organizzazione</span>
       <a href="#bagnini" class="st nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 4v4.6M12 15.4V20M4 12h4.6M15.4 12H20"/></svg><span>Bagnini</span></a>
@@ -1319,12 +1320,12 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
     </div>
   </section>
 
-  <!-- MANUTENZIONE: solo la manutenzione ordinaria dell'acqua -->
+  <!-- MANUTENZIONE ORDINARIA: le misure dell'acqua -->
   <section class="tab" id="tab-manutenzione" hidden>
     <div class="head">
       <div>
         <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 4s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="#4fb3ee"/><path d="M10 18a3.5 3.5 0 0 0 3 3.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="21" y="9" width="5" height="17" rx="2.5" fill="#ffb547"/><rect x="21" y="18" width="5" height="8" rx="2.5" fill="#ff9e2c"/><path d="M20 9h7" stroke="#0d3b5e" stroke-width="2" stroke-linecap="round"/></svg></span>Manutenzione</h2>
-        <p>Le misure quotidiane dell'acqua, i prodotti aggiunti e lo storico. Turni e acquisti hanno ora una sezione propria.</p>
+        <p>Le misure quotidiane dell'acqua, i prodotti aggiunti e lo storico. Riparazioni e lavori fatti da ditte sono in <a href="#straordinaria">Manutenzione straordinaria</a>.</p>
       </div>
     </div>
     <div class="tiles" id="mn-sum"></div>
@@ -1378,6 +1379,60 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
         </div>
       </div>
       <div class="tbl-wrap" id="or-list"><div class="empty">Caricamento…</div></div>
+    </div>
+  </section>
+
+  <!-- MANUTENZIONE STRAORDINARIA: riparazioni, ditte, lavori stagionali (operatori e amministratori) -->
+  <section class="tab" id="tab-straordinaria" hidden>
+    <div class="head">
+      <div>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0 7 7L13.6 25.4a3 3 0 0 1-4.2-4.2z" fill="#1f8fd6"/><circle cx="11.5" cy="23.3" r="1.3" fill="#fff"/><rect x="4" y="5" width="9" height="9" rx="2" fill="#ffb547"/><path d="M6.5 9.5h4" stroke="#0d3b5e" stroke-width="2" stroke-linecap="round"/></svg></span>Manutenzione straordinaria</h2>
+        <p>Riparazioni, interventi delle ditte e lavori stagionali: cosa c'è da fare, cosa è in corso e quanto è costato. Le misure quotidiane dell'acqua restano in <a href="#manutenzione">Manutenzione</a>.</p>
+      </div>
+    </div>
+    <div class="tiles" id="st-sum"></div>
+    <div class="panel">
+      <div class="head">
+        <h3>Interventi</h3>
+        <div class="actions">
+          <select id="st-filtro" aria-label="Mostra"><option value="aperti">Da fare e in corso</option><option value="tutti">Tutti</option><option value="completato">Completati</option></select>
+          <button class="exp" data-act="export-int" hidden>Esporta CSV</button>
+        </div>
+      </div>
+      <div id="st-list"><div class="empty">Caricamento…</div></div>
+      <details class="aggiungi" id="st-box">
+        <summary id="st-title">Aggiungi un intervento</summary>
+        <form class="grid" id="st-form" autocomplete="off">
+          <input type="hidden" id="st-id">
+          <div class="field" style="grid-column: span 2"><label for="st-voce">Intervento</label><input type="text" id="st-voce" list="st-voci" maxlength="120" required placeholder="Scrivi o scegli dall'elenco"></div>
+          <div class="field"><label for="st-data">Data</label><input type="date" id="st-data" required></div>
+          <div class="field"><label for="st-categoria">Categoria</label><input type="text" id="st-categoria" list="st-cats" maxlength="60" placeholder="Es. Filtrazione"></div>
+          <div class="field"><label for="st-stato">Stato</label><select id="st-stato"><option value="da_fare">Da fare</option><option value="in_corso">In corso</option><option value="completato">Completato</option></select></div>
+          <div class="field"><label for="st-ditta">Ditta o tecnico</label><input type="text" id="st-ditta" maxlength="100"></div>
+          <div class="field"><label for="st-costo">Costo (€)</label><input type="number" id="st-costo" min="0" step="0.01" inputmode="decimal" placeholder="previsto o finale"></div>
+          <div class="field wide"><label for="st-descrizione">Descrizione</label><textarea id="st-descrizione" maxlength="1500" placeholder="Cosa è stato fatto o cosa va fatto"></textarea></div>
+          <div class="form-actions"><button class="primary" type="submit" id="st-submit">Aggiungi intervento</button><button type="button" id="st-cancel" hidden>Annulla modifica</button></div>
+        </form>
+      </details>
+      <datalist id="st-voci">
+        <option value="Sostituzione sabbia o vetro del filtro"></option>
+        <option value="Riparazione o sostituzione pompa"></option>
+        <option value="Pulizia di fondo vasca"></option>
+        <option value="Svuotamento e riempimento vasca"></option>
+        <option value="Sostituzione piastrelle o mosaico"></option>
+        <option value="Controllo impianto elettrico e illuminazione"></option>
+        <option value="Taratura sonde e pompe dosatrici"></option>
+        <option value="Analisi di laboratorio dell'acqua"></option>
+        <option value="Revisione scaletta e corrimano"></option>
+        <option value="Copertura invernale e svernamento"></option>
+        <option value="Riapertura stagionale"></option>
+        <option value="Sostituzione cassetta di primo soccorso"></option>
+      </datalist>
+      <datalist id="st-cats">
+        <option value="Filtrazione"></option><option value="Pompe e dosaggio"></option><option value="Impianto elettrico"></option>
+        <option value="Vasca e struttura"></option><option value="Pulizia"></option><option value="Analisi"></option>
+        <option value="Sicurezza"></option><option value="Stagionale"></option><option value="Altro"></option>
+      </datalist>
     </div>
   </section>
 
@@ -1556,6 +1611,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
           <label class="check"><input type="radio" name="sos-eff" value="limitata"> Uso limitato</label>
           <label class="check"><input type="radio" name="sos-eff" value="normale"> Si può usare normalmente</label></div>
           <div class="hint">Con «Piscina chiusa» la piscina risulta chiusa e gli ingressi si bloccano; quando segni il guasto come risolto si riapre da sola.</div></div>
+        <div class="field wide"><div><label class="check"><input type="checkbox" id="sos-int" checked> Crea anche un intervento da fare in Manutenzione straordinaria</label></div></div>
         <div class="form-actions"><button class="danger-solid" type="submit">Pubblica il guasto</button><button type="button" data-act="sos-chiudi">Annulla</button></div>
       </form>
       <div id="sos-list" class="urgenti"></div>
@@ -1703,6 +1759,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
 <div class="sheet" id="altro" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Altre sezioni">
     <span class="sheet-grip" aria-hidden="true"></span>
+    <a href="#straordinaria" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2a4.5 4.5 0 0 0 5.3 5.3l-9.6 9.6a2.2 2.2 0 0 1-3.1-3.1z"/><circle cx="8.3" cy="17.6" r=".6" fill="currentColor"/></svg><span>Manutenzione straordinaria</span></a>
     <a href="#bagnini" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 4v4.6M12 15.4V20M4 12h4.6M15.4 12H20"/></svg><span>Bagnini</span></a>
     <a href="#condomini" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/></svg><span>Condomini</span></a>
     <a href="#acquisti" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span>Acquisti</span></a>
@@ -1732,10 +1789,10 @@ const DEFAULT_CFG = { nome: 'Piscina condominiale', capienza: 30, oreMax: 12, ph
 const STATI = { da_fare: 'Da fare', in_corso: 'In corso', completato: 'Completato' };
 const UNITA = ['kg', 'g', 'l', 'ml', 'pastiglie'];
 /* scheda → livello minimo: viewer < staff < admin */
-const TABS = { home: 'viewer', ingressi: 'staff', manutenzione: 'staff', avvisi: 'staff', bagnini: 'staff', condomini: 'staff', acquisti: 'admin', info: 'admin', impostazioni: 'admin' };
+const TABS = { home: 'viewer', ingressi: 'staff', manutenzione: 'staff', straordinaria: 'staff', avvisi: 'staff', bagnini: 'staff', condomini: 'staff', acquisti: 'admin', info: 'admin', impostazioni: 'admin' };
 /* indirizzi vecchi: continuano a funzionare */
-const ALIAS = { bacheca: 'avvisi', ordinaria: 'manutenzione', straordinaria: 'manutenzione', turni: 'bagnini', riservata: 'acquisti' };
-const ALTRO = ['bagnini', 'condomini', 'acquisti', 'info', 'impostazioni'];
+const ALIAS = { bacheca: 'avvisi', ordinaria: 'manutenzione', interventi: 'straordinaria', turni: 'bagnini', riservata: 'acquisti' };
+const ALTRO = ['straordinaria', 'bagnini', 'condomini', 'acquisti', 'info', 'impostazioni'];
 const RANK = { viewer: 0, staff: 1, admin: 2 };
 const ROLE_LBL = { viewer: 'Condomino · sola consultazione', staff: 'Operatore', admin: 'Amministratore' };
 
@@ -1898,7 +1955,7 @@ function applyRole() {
 
 /* ---------- render ---------- */
 function renderAll() {
-  renderHeader(); renderHome(); renderManSum(); renderImgPanel(); renderLetture(); renderConsumi(); renderOrHints(); renderTurni(); renderMansioni(); renderRiservata(); renderCondomini(); renderIngressi(); renderEsempi();
+  renderHeader(); renderHome(); renderManSum(); renderImgPanel(); renderLetture(); renderConsumi(); renderOrHints(); renderTurni(); renderMansioni(); renderRiservata(); renderInterventi(); renderCondomini(); renderIngressi(); renderEsempi();
 }
 function renderHeader() {
   $('#pool-name').textContent = S.cfg.nome || DEFAULT_CFG.nome;
@@ -2073,7 +2130,7 @@ function giorniHtml(m) {
   return `<span class="lbl">Prossimi giorni</span><div class="wx-days">${prossimi.map(g => { const x = meteoInfo(g.simbolo), d = new Date(g.data + 'T12:00'); return `<div class="wx-d"><span class="d">${d.toLocaleDateString('it-IT', { weekday: 'short' })} ${d.getDate()}</span>${icona(x.k, 34)}<span class="small">${esc(x.txt)}</span><b>${g.min}° / ${g.max}°</b>${giornataIdeale(g) ? '<span class="ideale">Giornata da piscina</span>' : ''}${g.pioggia > 0 ? `<span class="wx-rain">${fmtQ(g.pioggia)} mm</span>` : ''}</div>`; }).join('')}</div>`;
 }
 /* ---------- meteo dal vivo: il browser legge le previsioni da Open-Meteo ---------- */
-const METEO = { lat: 45.477, lon: 9.079, luogo: 'Seguro, Settimo Milanese' };
+const METEO = { lat: 45.4642, lon: 9.19, luogo: 'Milano' };
 function simboloDa(code, giorno) {
   const n = giorno ? '_day' : '_night', c = +code;
   if (c === 0) return 'clearsky' + n;
@@ -2466,6 +2523,7 @@ function renderStaffHome() {
   consigliMeteo().filter(x => x[0] !== 'ok').forEach(([l, t]) => alerts.push([l, 'Meteo: ' + esc(t)]));
   if (!haOrari(S.bacheca) && S.loaded.bacheca) alerts.push(['warn', 'Orari di apertura non pubblicati: i condomini non li vedono. <a href="#info">Pubblica gli orari</a>']);
   const buchi = scoperto(new Date());
+  if (S.loaded.interventi) S.interventi.filter(inRitardo).forEach(i => alerts.push(['warn', `Intervento in ritardo: <strong>${esc(i.voce)}</strong> (previsto il ${fmtD(i.data)}). <a href="#straordinaria">Apri</a>`]));
   if (S.loaded.turni && buchi.length) alerts.push(['warn', `Oggi nessun bagnino di turno ${buchi.map(x => `dalle ${hm(x[0])} alle ${hm(x[1])}`).join(' e ')}. <a href="#bagnini">Bagnini</a>`]);
   let tot = 0, ok = 0; const sosp = S.famiglie.filter(f => f.sospesa).length;
   S.famiglie.forEach(f => (f.membri || []).forEach(m => { tot++; if (eligibility(f, m).lvl !== 'bad') ok++; }));
@@ -2994,11 +3052,33 @@ function renderRiservata() {
     : `<div class="empty">${S.acquisti.length ? 'Nessun acquisto con questo filtro.' : 'Nessun acquisto registrato. Aggiungi il primo qui sotto.'}</div>`;
 }
 
-/* moduli di turni, mansioni e acquisti: stesso schema per tutti e tre */
+/* ---------- manutenzione straordinaria: interventi (operatori e amministratori) ---------- */
+const STATO_LV = { da_fare: 'warn', in_corso: 'neutral', completato: 'ok' };
+const inRitardo = i => i.stato === 'da_fare' && i.data && i.data < dayKey();
+function renderInterventi() {
+  if (!isStaff() || !$('#st-list') || !S.loaded.interventi) return;
+  const anno = String(new Date().getFullYear()), f = $('#st-filtro').value;
+  const aperti = S.interventi.filter(i => i.stato !== 'completato'), ritardo = aperti.filter(inRitardo).length;
+  const fatti = S.interventi.filter(i => i.stato === 'completato' && String(i.data || '').startsWith(anno));
+  $('#st-sum').innerHTML = `<div class="tile"><div class="tile-top"><span class="lbl">Interventi aperti</span>${ritardo ? pill('bad', ritardo + ' in ritardo') : ''}</div><div class="tile-val">${aperti.length}</div><div class="small muted">${aperti.filter(i => i.stato === 'da_fare').length} da fare · ${aperti.filter(i => i.stato === 'in_corso').length} in corso</div></div>
+    <div class="tile"><span class="lbl">Previsto per gli aperti</span><div class="tile-val" style="font-size:2rem">${eur(aperti.reduce((t, i) => t + (+i.costo || 0), 0))}</div><div class="small muted">somma dei costi indicati</div></div>
+    <div class="tile"><span class="lbl">Speso nel ${anno}</span><div class="tile-val" style="font-size:2rem">${eur(fatti.reduce((t, i) => t + (+i.costo || 0), 0))}</div><div class="small muted">${fatti.length} intervent${fatti.length === 1 ? 'o completato' : 'i completati'}</div></div>`;
+  const rows = S.interventi.filter(i => f === 'tutti' || (f === 'aperti' ? i.stato !== 'completato' : i.stato === f))
+    .sort((a, b) => (a.stato === 'completato') - (b.stato === 'completato') || (a.stato === 'completato' ? cmpNat(b.data, a.data) : cmpNat(a.data, b.data)));
+  $('#st-list').innerHTML = rows.length ? `<ul class="lista interventi">${rows.map(i => `<li class="${i.stato === 'completato' ? 'fatto' : ''}">
+      <span><b>${esc(i.voce)}${i.esempio ? ' <span class="tag">Esempio</span>' : ''}</b><span class="small muted">${[fmtD(i.data), esc(i.categoria || ''), esc(i.ditta || '')].filter(Boolean).join(' · ')}</span>${i.descrizione ? `<span class="small">${esc(i.descrizione)}</span>` : ''}</span>
+      <span class="st-dx"><b class="aq-costo">${isNum(i.costo) ? eur(i.costo) : '—'}</b>${inRitardo(i) ? pill('bad', 'In ritardo') : pill(STATO_LV[i.stato] || 'warn', STATI[i.stato] || 'Da fare')}</span>
+      <span class="t-az">${i.stato === 'da_fare' ? `<button type="button" class="sm" data-act="st-stato" data-v="in_corso" data-id="${esc(i.id)}">Inizia</button>` : ''}${i.stato !== 'completato' ? `<button type="button" class="sm" data-act="st-stato" data-v="completato" data-id="${esc(i.id)}">Segna completato</button>` : ''}<button type="button" class="ghost sm" data-act="st-edit" data-id="${esc(i.id)}">Modifica</button><button type="button" class="ghost sm danger" data-act="st-del" data-id="${esc(i.id)}">Elimina</button></span></li>`).join('')}</ul>`
+    : `<div class="empty">${S.interventi.length ? 'Nessun intervento con questo filtro.' : 'Nessun intervento registrato. Aggiungi il primo qui sotto: per esempio la riapertura stagionale o una riparazione della pompa.'}</div>`;
+}
+
+/* moduli di turni, mansioni, acquisti e interventi: stesso schema per tutti */
 const MODULI = {
   tu: { coll: 'turni', campi: ['data', 'da', 'a', 'bagnino', 'note'], titolo: ['Nuovo turno', 'Modifica turno'], invio: ['Aggiungi turno', 'Salva turno'], ok: ['Turno aggiunto', 'Turno aggiornato'], lista: () => S.turni },
   ma: { coll: 'mansioni', campi: ['voce', 'quando', 'chi', 'note'], titolo: ['Aggiungi una mansione', 'Modifica mansione'], invio: ['Aggiungi mansione', 'Salva mansione'], ok: ['Mansione aggiunta', 'Mansione aggiornata'], lista: () => S.mansioni },
-  aq: { coll: 'acquisti', campi: ['voce', 'data', 'qta', 'unita', 'costo', 'stato', 'fornitore', 'note'], num: ['qta', 'costo'], titolo: ['Aggiungi un acquisto', 'Modifica acquisto'], invio: ['Aggiungi acquisto', 'Salva acquisto'], ok: ['Acquisto aggiunto', 'Acquisto aggiornato'], lista: () => S.acquisti }
+  aq: { coll: 'acquisti', campi: ['voce', 'data', 'qta', 'unita', 'costo', 'stato', 'fornitore', 'note'], num: ['qta', 'costo'], titolo: ['Aggiungi un acquisto', 'Modifica acquisto'], invio: ['Aggiungi acquisto', 'Salva acquisto'], ok: ['Acquisto aggiunto', 'Acquisto aggiornato'], lista: () => S.acquisti },
+  /* gli interventi li scrivono anche gli operatori */
+  st: { coll: 'interventi', staff: true, campi: ['voce', 'data', 'categoria', 'stato', 'ditta', 'costo', 'descrizione'], num: ['costo'], titolo: ['Aggiungi un intervento', 'Modifica intervento'], invio: ['Aggiungi intervento', 'Salva intervento'], ok: ['Intervento aggiunto', 'Intervento aggiornato'], lista: () => S.interventi }
 };
 function resetForm(k) {
   const m = MODULI[k]; $('#' + k + '-form').reset(); $('#' + k + '-id').value = '';
@@ -3017,9 +3097,11 @@ Object.keys(MODULI).forEach(k => {
   $('#' + k + '-cancel').addEventListener('click', () => resetForm(k));
   $('#' + k + '-form').addEventListener('submit', async ev => {
     ev.preventDefault();
-    if (!isAdmin() || !needDb()) return;
-    const m = MODULI[k], id = $('#' + k + '-id').value, doc = { aggiornato: new Date().toISOString() };
+    const m = MODULI[k];
+    if (!(m.staff ? isStaff() : isAdmin()) || !needDb()) return;
+    const id = $('#' + k + '-id').value, doc = { aggiornato: new Date().toISOString() };
     m.campi.forEach(c => { const v = $('#' + k + '-' + c).value; doc[c] = (m.num || []).includes(c) ? numOrNull(v) : v.trim(); });
+    if (id && (m.lista().find(x => x.id === id) || {}).esempio) doc.esempio = true;
     if (k === 'tu' && doc.a <= doc.da) return toast('Il turno deve finire dopo l\'inizio.', 'bad');
     if (await guard(id ? S.db.doc(m.coll + '/' + id).set(doc) : S.db.collection(m.coll).add(doc), m.ok[id ? 1 : 0])) resetForm(k);
   });
@@ -3033,6 +3115,9 @@ document.addEventListener('click', ev => {
     case 'tu-edit': apriForm('tu', id); break;
     case 'ma-edit': apriForm('ma', id); break;
     case 'aq-edit': apriForm('aq', id); break;
+    case 'st-edit': apriForm('st', id); break;
+    case 'st-del': if (needDb() && armed(b)) guard(S.db.doc('interventi/' + id).delete(), 'Intervento eliminato'); break;
+    case 'st-stato': if (needDb()) guard(S.db.doc('interventi/' + id).update({ stato: b.dataset.v, ...(b.dataset.v === 'completato' ? { data: dayKey() } : {}), aggiornato: new Date().toISOString() }), b.dataset.v === 'completato' ? 'Intervento completato' : 'Intervento in corso'); break;
     case 'tu-del': if (needDb() && armed(b)) guard(S.db.doc('turni/' + id).delete(), 'Turno eliminato'); break;
     case 'ma-del': if (needDb() && armed(b)) guard(S.db.doc('mansioni/' + id).delete(), 'Mansione eliminata'); break;
     case 'aq-del': if (needDb() && armed(b)) guard(S.db.doc('acquisti/' + id).delete(), 'Acquisto eliminato'); break;
@@ -3191,6 +3276,9 @@ document.addEventListener('click', async ev => {
     case 'export-letture':
       saveCsv(`misurazioni-piscina-${dayKey()}.csv`, [['Data e ora', 'pH', 'Cloro libero mg/l', 'Cloro combinato mg/l', 'Temp acqua °C', 'Temp aria °C', 'Prodotti aggiunti', 'Operatore', 'Note'],
         ...S.letture.map(l => [fmtDT(l.ts), dec(l.ph), dec(l.cloro), dec(l.cloroComb), dec(l.tAcqua), dec(l.tAria), prodText(l), l.operatore || '', l.note || ''])]); break;
+    case 'export-int':
+      saveCsv(`interventi-piscina-${dayKey()}.csv`, [['Data', 'Intervento', 'Categoria', 'Stato', 'Ditta o tecnico', 'Costo €', 'Descrizione'],
+        ...S.interventi.map(i => [fmtD(i.data), i.voce, i.categoria || '', STATI[i.stato] || '', i.ditta || '', dec(i.costo), i.descrizione || ''])]); break;
     case 'export-acc':
       saveCsv(`ingressi-piscina-${S.accDay || dayKey()}.csv`, [['Entrata', 'Uscita', 'Persona', 'Unità', 'Esito', 'Motivo'],
         ...(S.accessi.entries || []).map(e => [fmtT(e.entrata), e.uscita ? fmtT(e.uscita) : '', e.nome, e.unita || '', e.esito, e.motivo || ''])]); break;
@@ -3212,6 +3300,7 @@ document.addEventListener('submit', ev => { if (ev.target.id === 'fe-form') save
 $('#or-tr').addEventListener('input', () => { S.ariaAuto = false; $('#or-tr-h').textContent = 'Inserita a mano'; });
 $('#or-range').addEventListener('change', renderLetture);
 $('#aq-filtro').addEventListener('change', renderRiservata);
+$('#st-filtro').addEventListener('change', renderInterventi);
 $('#con-q').addEventListener('input', renderCondomini);
 $('#con-scala').addEventListener('change', renderCondomini);
 $('#acc-q').addEventListener('input', renderRicerca);
@@ -3299,6 +3388,10 @@ $('#sos-form').addEventListener('submit', async ev => {
   try {
     const ref = S.db.collection('avvisi').doc(); S.mieiAvvisi.add(ref.id);
     const doc = { tipo: 'guasto', categoria, testo, effetto, stato: 'aperto', data: new Date().toISOString(), operatore: (S.utente && (S.utente.nome || S.utente.email)) || '' };
+    if ($('#sos-int').checked) {
+      const ir = S.db.collection('interventi').doc(); doc.interventoId = ir.id;
+      await guard(ir.set({ data: dayKey(), voce: 'Guasto: ' + categoria, categoria: CAT_INT[categoria] || 'Altro', stato: 'da_fare', ditta: '', costo: null, descrizione: testo, aggiornato: new Date().toISOString() }));
+    }
     if (effetto === 'chiusa' && S.bacheca.stato !== 'chiusa') {
       doc.haChiuso = true;
       await guard(S.db.doc('pubblico/bacheca').set({ ...S.bacheca, stato: 'chiusa', motivo: 'Per un guasto: ' + categoria.toLowerCase() + '. I dettagli sono in cima alla pagina.', aggiornato: new Date().toISOString() }));
@@ -3363,7 +3456,8 @@ let staffSubs = false;
 function subscribeStaff() {
   if (staffSubs || !S.db) return; staffSubs = true;
   const db = S.db;
-  S.need.push('turni', 'mansioni', 'famiglie');
+  S.need.push('turni', 'mansioni', 'interventi', 'famiglie');
+  db.collection('interventi').onSnapshot(s => { S.interventi = s.docs.map(d => ({ id: d.id, ...d.data() })); markLoaded('interventi', s); renderInterventi(); renderHome(); }, onDbErr);
   db.collection('turni').onSnapshot(s => { S.turni = s.docs.map(d => ({ id: d.id, ...d.data() })); markLoaded('turni', s); renderManSum(); renderTurni(); renderHome(); }, onDbErr);
   db.collection('mansioni').onSnapshot(s => { S.mansioni = s.docs.map(d => ({ id: d.id, ...d.data() })); markLoaded('mansioni', s); renderMansioni(); }, onDbErr);
   if (isAdmin()) {
@@ -3642,14 +3736,14 @@ function chiudiScanner() {
 async function boot() {
   applicaTema(); setInterval(() => { applicaTema(); aggiornaCielo(); }, 60000);
   $('#or-prod').innerHTML = prodRow();
-  ['tu', 'ma', 'aq'].forEach(k => resetForm(k));
+  ['tu', 'ma', 'aq', 'st'].forEach(k => resetForm(k));
   $('#hero-img').addEventListener('error', () => { S.imgBroken = true; renderHero(); }); renderHeader(); applyRole();
   S.dl = scaricaFile; $$('.exp').forEach(b => { b.hidden = false; });
   const conf = window.PISCINA_CONFIG || {};
   if (!window.supabase || !conf.url || !conf.anonKey || /INSERISCI/.test(conf.url + conf.anonKey)) {
     $('#app').hidden = false;
     banner('warn', 'Il sito non è ancora collegato all\'archivio: manca la configurazione di Supabase in config.js.');
-    S.loaded = { letture: true, turni: true, mansioni: true, acquisti: true, famiglie: true, cfg: true, meteo: true }; fillCfgForm(); renderAll(); return;
+    S.loaded = { letture: true, turni: true, mansioni: true, acquisti: true, interventi: true, famiglie: true, cfg: true, meteo: true }; fillCfgForm(); renderAll(); return;
   }
   S.sb = window.supabase.createClient(conf.url, conf.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
   S.lgEmail = lsGet('piscina-email') || ''; $('#lg-email').value = S.lgEmail;

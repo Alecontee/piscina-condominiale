@@ -4,24 +4,24 @@ Il sito della piscina del condominio: qualità dell'acqua, orari, meteo, avvisi,
 
 - **Sito**: pagina statica (`index.html`) pubblicata con GitHub Pages.
 - **Archivio e accessi**: Supabase (database Postgres con regole di accesso, login via email).
-- **Meteo**: il sito legge le previsioni dal vivo da Open-Meteo (gratuito, senza chiavi), ogni volta che viene aperto e poi ogni 30 minuti.
+- **Meteo**: il sito legge le previsioni dal vivo da Open-Meteo (gratuito, senza chiavi), ogni volta che viene aperto e poi ogni 30 minuti. Località: Milano.
 
 ## Chi vede cosa
 
 | Ruolo | Accesso |
 |---|---|
 | Condomino | Solo la Home, più le tessere della propria famiglia |
-| Operatore | Ingressi, Manutenzione (misure dell'acqua e prodotti), Avvisi e guasti; consulta Bagnini (turni e mansioni) e Condomini senza modificarli |
+| Operatore | Ingressi, Manutenzione (misure dell'acqua e prodotti), Manutenzione straordinaria (riparazioni e lavori delle ditte), Avvisi e guasti; consulta Bagnini (turni e mansioni) e Condomini senza modificarli |
 | Amministratore | Tutto, in più Acquisti, Info piscina (nome, foto, orari, regolamento, contatti) e Impostazioni (persone invitate, regole d'ingresso, limiti dell'acqua) |
 
 ## Sezioni del sito
 
 - **Home** – per tutti; ai condomini compare solo questa.
-- **Ogni giorno**: Ingressi, Manutenzione (solo ordinaria), Avvisi e guasti.
+- **Ogni giorno**: Ingressi, Manutenzione (ordinaria: misure dell'acqua), Manutenzione straordinaria (interventi da fare, in corso e completati, con ditta e costi), Avvisi e guasti. Segnalando un guasto si può creare subito l'intervento da fare.
 - **Organizzazione**: Bagnini (turni e mansioni), Condomini.
 - **Amministrazione**: Acquisti, Info piscina, Impostazioni.
 
-Sul telefono la barra in basso tiene Home, Ingressi, Manutenzione e Avvisi; il resto è in «Altro». I vecchi indirizzi (`#bacheca`, `#turni`, `#riservata`, `#ordinaria`) portano alla sezione nuova.
+Sul telefono la barra in basso tiene Home, Ingressi, Manutenzione e Avvisi; il resto è in «Altro». La Manutenzione straordinaria è in «Altro» (indirizzo `#straordinaria`). I vecchi indirizzi (`#bacheca`, `#turni`, `#riservata`, `#ordinaria`) portano alla sezione nuova.
 
 Entra solo chi è nell'elenco **Impostazioni → Persone invitate**. L'accesso avviene con un link o un codice ricevuto via email, senza password.
 
