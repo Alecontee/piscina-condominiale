@@ -1211,8 +1211,135 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
 }
 @media (max-width: 380px) { nav.tabs a, nav.tabs .nav-more { padding-inline: 0; } nav.tabs a span, nav.tabs .nav-more span { font-size: .76rem; letter-spacing: 0; } }
 </style>
+<style>
+/* ===== Più piscine: home iniziale «Scegli la piscina», finestra piscina, «Cambia piscina» ===== */
+/* Home iniziale: scelta della piscina */
+.scegli { position: fixed; inset: 0; top: 0; z-index: 80; overflow-y: auto; background: var(--bg); }
+.scegli[hidden] { display: none !important; }
+body.in-scelta { overflow: hidden; }
+.sc-top { background: radial-gradient(120% 80% at 0% 0%, rgba(110,140,170,.22) 0%, transparent 60%), linear-gradient(180deg, #1b2735, #10171f); color: #d9dfe6; padding: 34px max(20px, env(safe-area-inset-left, 0px)) 70px; }
+.sc-in { max-width: 1100px; margin: 0 auto; }
+.sc-brand { display: flex; align-items: center; gap: 14px; }
+.sc-brand img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.sc-brand .ciao { font-size: .85rem; color: #8793a1; }
+.sc-brand .chi { font-weight: 600; color: #fff; }
+.sc-brand .esci { margin-left: auto; }
+.sc-top h2 { color: #fff; margin-top: 28px; font-size: clamp(2rem, 5vw, 2.8rem); }
+.sc-top p { color: #aab5c1; margin: 8px 0 0; max-width: 60ch; }
+.sc-body { max-width: 1100px; margin: -44px auto 0; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 60px; }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.sc-card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; color: var(--fg); font: inherit; min-height: 0; }
+.sc-card:hover { transform: translateY(-2px); transition: transform .15s; }
+.sc-card:focus-visible { outline: 2px solid var(--punto, #5bbfc6); outline-offset: 3px; }
+.sc-foto { position: relative; height: 130px; background: #2a3a4d center / cover no-repeat; }
+.sc-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,16,24,.72)); }
+.sc-foto .nm { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; color: #fff; font-family: var(--font-display, inherit); font-weight: 800; font-size: 1.55rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; }
+.sc-foto .st { position: absolute; top: 12px; left: 12px; z-index: 1; }
+.sc-txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.sc-txt .ind { color: var(--muted); font-size: .86rem; }
+.sc-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+.sc-chip .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--sem-ok, #2fa86b); }
+.sc-chip.warn .pt { background: var(--sem-warn, #e0a21a); } .sc-chip.bad .pt { background: var(--sem-bad, #e0493b); }
+.sc-stato { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; background: rgba(255,255,255,.92); color: #17212c; }
+.sc-stato .pt { width: 8px; height: 8px; border-radius: 50%; background: #2fa86b; }
+.sc-stato.off .pt { background: #e0493b; }
+.sc-entra { margin-top: 2px; font-weight: 600; font-size: .88rem; color: var(--accent); }
+.sc-new { align-items: center; justify-content: center; gap: 8px; min-height: 250px; border-style: dashed; background: transparent; box-shadow: none; color: var(--muted); font-weight: 600; }
+.sc-new b { font-size: 2rem; font-weight: 400; line-height: 1; }
+.sc-nota { margin-top: 22px; font-size: .86rem; color: var(--muted); max-width: 75ch; }
+.sc-tot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.sc-tot div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
+.sc-tot small { display: block; color: var(--muted); font-size: .76rem; }
+.sc-tot b { font-family: var(--font-display, inherit); font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .sc-tot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sc-top { padding-top: 22px; } }
+
+/* Finestra nuova piscina e spiegazione */
+.mp-ov { position: fixed; inset: 0; z-index: 95; background: rgba(10, 15, 22, .55); display: flex; align-items: flex-start; justify-content: center; padding: 60px 16px 30px; overflow-y: auto; }
+.mp-ov[hidden] { display: none !important; }
+.mp-box { width: 100%; max-width: 620px; background: var(--surface-2, #fff); background: color-mix(in srgb, var(--bg) 40%, #fff); color: var(--fg); border-radius: 20px; padding: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 14px; }
+:root[data-theme="dark"] .mp-box { background: #1a222c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mp-box { background: #1a222c; } }
+.mp-box h2 { font-size: 1.7rem; }
+.mp-box p, .mp-box li { font-size: .92rem; }
+.mp-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.mp-box .riga { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mp-box .chiudi { display: flex; justify-content: flex-end; gap: 8px; }
+.mp-box pre { margin: 0; padding: 12px 14px; border-radius: 12px; background: #10171f; color: #d9e2ea; font-size: .76rem; line-height: 1.55; overflow-x: auto; }
+@media (max-width: 560px) { .mp-box .riga { grid-template-columns: 1fr; } }
+
+/* Nel sito: il pulsante per tornare alla scelta */
+.cambia-piscina { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 10px !important; min-height: 0 !important; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #d9dfe6; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; }
+.cambia-piscina:hover { background: rgba(255,255,255,.12); }
+.cambia-piscina svg { width: 14px; height: 14px; }
+body.in-scelta #popup { display: none !important; }
+.toast { z-index: 100; }
+@media (max-width: 960px) { .cambia-piscina { color: var(--fg); border-color: var(--line); background: var(--surface); } .cambia-piscina:hover { background: var(--surface-2, var(--surface)); } }
+
+.sc-ctrl { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px 6px; margin-bottom: 18px; }
+.sc-ctrl h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sc-ctrl h3 .n { font-family: var(--font-body, inherit); font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); }
+.sc-ctrl.ok h3 .n { background: var(--ok-soft); color: var(--ok); }
+.sc-ctrl ul { list-style: none; margin: 0; padding: 0; }
+.sc-ctrl li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 2px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; min-height: 0; }
+.sc-ctrl li:first-child button { border-top: 0; }
+.sc-ctrl li button:hover .v { text-decoration: underline; }
+.sc-ctrl .pt { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--sem-warn, #e0a21a); }
+.sc-ctrl .bad .pt { background: var(--sem-bad, #e0493b); }
+.sc-ctrl .info .pt { background: #8793a1; }
+.sc-ctrl .tx { flex: 1; min-width: 0; font-size: .92rem; }
+.sc-ctrl .tx small { display: block; color: var(--muted); font-size: .78rem; }
+.sc-ctrl .v { flex: none; font-size: .82rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.sc-ctrl .vuoto { padding: 6px 0 10px; color: var(--muted); font-size: .9rem; }
+.sc-bollo { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; background: #e3efe8; color: #1f6b48; }
+.sc-bollo.att { background: #f6ecd8; color: #8a5a00; }
+.sc-bollo .pt { width: 8px; height: 8px; border-radius: 50%; background: #2fa86b; }
+.sc-bollo.att .pt { background: #e0a21a; }
+@media (max-width: 560px) { .sc-ctrl .v { display: none; } }
+.sc-ctrl li button, .sc-ctrl .tx { white-space: normal; overflow-wrap: anywhere; } .sc-ctrl li button { height: auto; }
+.sc-brand .esci { margin-left: auto; padding: 6px 14px !important; min-height: 0 !important; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #d9dfe6; font: inherit; font-size: .82rem; cursor: pointer; }
+.sc-card.archiviata { opacity: .7; }
+.sc-vuoto { padding: 22px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); background: var(--surface); }
+.mp-ops { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.mp-ops .vuoto { color: var(--muted); font-size: .86rem; }
+.mp-box .field small { color: var(--muted); font-size: .78rem; }
+.pi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pi-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pi-list li:first-child { border-top: 0; }
+.pi-list .pi-tx { flex: 1 1 260px; min-width: 0; }
+.pi-list .pi-tx b { display: block; }
+.pi-list .pi-tx small { color: var(--muted); }
+.pi-list .pi-az { display: flex; gap: 6px; flex-wrap: wrap; }
+</style>
 </head>
 <body>
+
+<div class="scegli" id="scegli" hidden>
+  <div class="sc-top"><div class="sc-in">
+    <div class="sc-brand"><img src="icon-scura.svg" alt="" width="52" height="52"><div><div class="ciao" id="sc-ciao">Bentornato</div><div class="chi" id="sc-chi"></div></div><button type="button" class="esci" data-act="esci">Esci</button></div>
+    <h2>Scegli la piscina</h2>
+    <p id="sc-sub"></p>
+  </div></div>
+  <div class="sc-body">
+    <div class="sc-tot" id="sc-tot" hidden></div>
+    <div class="sc-ctrl" id="sc-ctrl"><h3>Da controllare</h3><p class="vuoto">Caricamento…</p></div>
+    <div class="sc-grid" id="sc-grid"></div>
+    <p class="sc-nota" id="sc-nota"></p>
+  </div>
+</div>
+
+<div class="mp-ov" id="mp-piscina" hidden><form class="mp-box" id="mp-form" autocomplete="off">
+  <h2 id="mp-titolo">Nuova piscina</h2>
+  <p class="muted" id="mp-intro">Bastano nome e città. Foto, orari, regolamento, limiti dell'acqua e persone invitate si impostano poi dentro la piscina, da <b>Info piscina</b> e <b>Impostazioni</b>.</p>
+  <div class="field"><label for="mp-nome">Nome</label><input id="mp-nome" required maxlength="80" placeholder="Es. Residenza Le Rose"></div>
+  <div class="riga">
+    <div class="field"><label for="mp-ind">Indirizzo</label><input id="mp-ind" maxlength="120" placeholder="Via e numero"></div>
+    <div class="field"><label for="mp-luogo">Città (per il meteo)</label><input id="mp-luogo" required maxlength="80" placeholder="Es. Monza"><small id="mp-luogo-ok"></small></div>
+  </div>
+  <div class="field"><span class="lbl">Operatori assegnati</span><div class="mp-ops" id="mp-ops"></div><small>Gli operatori vedono e gestiscono solo le piscine assegnate. Per aggiungere un operatore nuovo invitalo da Impostazioni, dentro la piscina.</small></div>
+  <label class="check" id="mp-attiva-w" hidden><input type="checkbox" id="mp-attiva" checked> Piscina attiva (se la togli, la piscina viene archiviata: resta visibile solo agli amministratori)</label>
+  <div class="chiudi"><button type="button" id="mp-annulla">Annulla</button><button type="submit" class="primary" id="mp-salva">Crea ed entra</button></div>
+</form></div>
 
 <div class="login" id="login" hidden>
   <div class="login-card">
@@ -1256,6 +1383,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
       <span class="nav-grp ad">Amministrazione</span>
       <a href="#acquisti" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span>Acquisti</span></a>
       <a href="#info" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>Info piscina</span></a>
+      <a href="#piscine" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c1.5 0 1.5 1.2 3 1.2S7.5 15 9 15s1.5 1.2 3 1.2S13.5 15 15 15s1.5 1.2 3 1.2S19.5 15 21 15"/><path d="M3 19c1.5 0 1.5 1.2 3 1.2S7.5 19 9 19s1.5 1.2 3 1.2S13.5 19 15 19s1.5 1.2 3 1.2S19.5 19 21 19"/><path d="M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M8 7.5h6M8 10.5h6"/></svg><span>Piscine</span></a>
       <a href="#impostazioni" class="ad nav-more-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Impostazioni</span></a>
       <button type="button" class="nav-more st" id="nav-more" data-act="altro" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg><span>Altro</span></button>
   </nav>
@@ -1685,6 +1813,25 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
   </section>
 
 
+  <!-- PISCINE: creare e modificare le piscine, assegnare gli operatori (amministratore) -->
+  <section class="tab" id="tab-piscine" hidden>
+    <div class="head">
+      <div>
+        <h2><span class="sec-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="17" rx="4" fill="#1f8fd6"/><path d="M4 17c2.4 0 2.4 1.6 4.8 1.6S11.2 17 13.6 17s2.4 1.6 4.8 1.6 2.4-1.6 4.8-1.6 2.4 1.6 4.8 1.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M10 12V6.5a2.5 2.5 0 0 1 5 0" stroke="#9cb0c8" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>Piscine</h2>
+        <p>Tutte le piscine gestite dal sito: nome, indirizzo, città per il meteo e operatori assegnati.</p>
+      </div>
+      <button type="button" class="primary" data-act="pi-nuova">Aggiungi piscina</button>
+    </div>
+    <div class="panel">
+      <ul class="pi-list" id="pi-list"><li class="empty">Caricamento…</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Operatori e piscine</h3>
+      <p class="small muted" style="margin:0">Ogni operatore vede solo le piscine segnate qui. Gli amministratori vedono sempre tutte le piscine. I condomini entrano solo nella piscina in cui sono stati invitati.</p>
+      <div class="tbl-wrap" id="pi-ops"><div class="empty">Caricamento…</div></div>
+    </div>
+  </section>
+
   <!-- IMPOSTAZIONI (amministratore) -->
   <section class="tab" id="tab-impostazioni" hidden>
     <div class="head">
@@ -1695,7 +1842,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
     </div>
     <div class="panel">
       <div class="head"><h3>Persone invitate</h3><button type="button" class="sm" data-act="copia-link">Copia l'indirizzo del sito</button></div>
-      <p class="small muted" style="margin:0">Può entrare solo chi è in questo elenco, con il link o il codice che riceve via email. <b>Condomini</b>: vedono solo la Home. <b>Operatori</b>: Ingressi, Manutenzione, Avvisi e guasti; consultano Bagnini e Condomini. <b>Amministratori</b>: tutto. Dopo averli aggiunti, manda alle persone l'indirizzo del sito.</p>
+      <p class="small muted" style="margin:0">Le persone di <b id="inv-pnome">questa piscina</b>: chi aggiungi qui entra solo in questa piscina (gli amministratori vedono tutte le piscine; un operatore si può assegnare anche ad altre piscine da <a href="#piscine">Piscine</a>). Può entrare solo chi è in questo elenco, con il link o il codice che riceve via email. <b>Condomini</b>: vedono solo la Home. <b>Operatori</b>: Ingressi, Manutenzione, Avvisi e guasti; consultano Bagnini e Condomini. <b>Amministratori</b>: tutto. Dopo averli aggiunti, manda alle persone l'indirizzo del sito.</p>
       <form class="grid" id="inv-form" autocomplete="off">
         <div class="field" style="grid-column: span 2"><label for="inv-email">Email, anche più di una</label><textarea id="inv-email" rows="2" required placeholder="mario.rossi@email.it"></textarea><div class="hint">Separa gli indirizzi con un a capo o una virgola.</div></div>
         <div class="field"><label for="inv-nome">Nome</label><input id="inv-nome" maxlength="80" placeholder="Facoltativo"></div>
@@ -1764,6 +1911,7 @@ input, select, textarea { border-radius: 10px; background: var(--surface); }
     <a href="#condomini" class="sheet-link st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/></svg><span>Condomini</span></a>
     <a href="#acquisti" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg><span>Acquisti</span></a>
     <a href="#info" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>Info piscina</span></a>
+    <a href="#piscine" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c1.5 0 1.5 1.2 3 1.2S7.5 15 9 15s1.5 1.2 3 1.2S13.5 15 15 15s1.5 1.2 3 1.2S19.5 15 21 15"/><path d="M3 19c1.5 0 1.5 1.2 3 1.2S7.5 19 9 19s1.5 1.2 3 1.2S13.5 19 15 19s1.5 1.2 3 1.2S19.5 19 21 19"/><path d="M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M8 7.5h6M8 10.5h6"/></svg><span>Piscine</span></a>
     <a href="#impostazioni" class="sheet-link ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Impostazioni</span></a>
     <div class="tema" role="group" aria-label="Tema"><button type="button" data-act="tema" data-v="auto">Automatico</button><button type="button" data-act="tema" data-v="light">Chiaro</button><button type="button" data-act="tema" data-v="dark">Notte</button></div>
     <div class="sheet-foot"><span class="small muted" id="altro-user"></span><button type="button" data-act="esci">Esci</button></div>
@@ -1789,14 +1937,14 @@ const DEFAULT_CFG = { nome: 'Piscina condominiale', capienza: 30, oreMax: 12, ph
 const STATI = { da_fare: 'Da fare', in_corso: 'In corso', completato: 'Completato' };
 const UNITA = ['kg', 'g', 'l', 'ml', 'pastiglie'];
 /* scheda → livello minimo: viewer < staff < admin */
-const TABS = { home: 'viewer', ingressi: 'staff', manutenzione: 'staff', straordinaria: 'staff', avvisi: 'staff', bagnini: 'staff', condomini: 'staff', acquisti: 'admin', info: 'admin', impostazioni: 'admin' };
+const TABS = { home: 'viewer', ingressi: 'staff', manutenzione: 'staff', straordinaria: 'staff', avvisi: 'staff', bagnini: 'staff', condomini: 'staff', acquisti: 'admin', info: 'admin', piscine: 'admin', impostazioni: 'admin' };
 /* indirizzi vecchi: continuano a funzionare */
 const ALIAS = { bacheca: 'avvisi', ordinaria: 'manutenzione', interventi: 'straordinaria', turni: 'bagnini', riservata: 'acquisti' };
-const ALTRO = ['straordinaria', 'bagnini', 'condomini', 'acquisti', 'info', 'impostazioni'];
+const ALTRO = ['straordinaria', 'bagnini', 'condomini', 'acquisti', 'info', 'piscine', 'impostazioni'];
 const RANK = { viewer: 0, staff: 1, admin: 2 };
 const ROLE_LBL = { viewer: 'Condomino · sola consultazione', staff: 'Operatore', admin: 'Amministratore' };
 
-const S = { mieiAvvisi: new Set(), popupIds: [], utenti: null, utente: null, sb: null, info: {}, sub: 'ordinaria', db: null, dl: null, assets: null, bacheca: {}, avvisi: [], regole: '', cfgRaw: {}, imgBroken: false, role: 'viewer', roleSure: false, letture: [], interventi: [], turni: [], mansioni: [], acquisti: [], tuWeek: null, famiglie: [], accessi: { entries: [] }, pres: null, accDay: null, unsubAcc: null, cfg: { ...DEFAULT_CFG }, loaded: {}, need: [], ready: false, editFam: null };
+const S = { mieiAvvisi: new Set(), popupIds: [], utenti: null, utente: null, sb: null, info: {}, sub: 'ordinaria', db: null, dl: null, assets: null, bacheca: {}, avvisi: [], regole: '', cfgRaw: {}, imgBroken: false, role: 'viewer', roleSure: false, letture: [], interventi: [], turni: [], mansioni: [], acquisti: [], tuWeek: null, famiglie: [], accessi: { entries: [] }, pres: null, accDay: null, unsubAcc: null, cfg: { ...DEFAULT_CFG }, loaded: {}, need: [], ready: false, editFam: null, piscine: [], piscina: null, assegn: [] };
 const isStaff = () => RANK[S.role] >= 1, isAdmin = () => S.role === 'admin';
 
 /* ---------- utilità ---------- */
@@ -2130,7 +2278,9 @@ function giorniHtml(m) {
   return `<span class="lbl">Prossimi giorni</span><div class="wx-days">${prossimi.map(g => { const x = meteoInfo(g.simbolo), d = new Date(g.data + 'T12:00'); return `<div class="wx-d"><span class="d">${d.toLocaleDateString('it-IT', { weekday: 'short' })} ${d.getDate()}</span>${icona(x.k, 34)}<span class="small">${esc(x.txt)}</span><b>${g.min}° / ${g.max}°</b>${giornataIdeale(g) ? '<span class="ideale">Giornata da piscina</span>' : ''}${g.pioggia > 0 ? `<span class="wx-rain">${fmtQ(g.pioggia)} mm</span>` : ''}</div>`; }).join('')}</div>`;
 }
 /* ---------- meteo dal vivo: il browser legge le previsioni da Open-Meteo ---------- */
+/* la località del meteo è quella della piscina scelta (Milano se non è indicata) */
 const METEO = { lat: 45.4642, lon: 9.19, luogo: 'Milano' };
+const meteoKey = () => 'piscina-meteo-' + (S.piscina ? S.piscina.id : '');
 function simboloDa(code, giorno) {
   const n = giorno ? '_day' : '_night', c = +code;
   if (c === 0) return 'clearsky' + n;
@@ -2194,16 +2344,16 @@ const METEO_OGNI = 30 * 6e4;
 async function aggiornaMeteo() {
   try {
     S.meteoRaw = await scaricaMeteo(); S.meteoAt = new Date().toISOString(); S.meteoErr = false;
-    lsSet('piscina-meteo', JSON.stringify({ at: S.meteoAt, raw: S.meteoRaw }));
+    lsSet(meteoKey(), JSON.stringify({ at: S.meteoAt, raw: S.meteoRaw }));
   } catch {
     S.meteoErr = !S.meteoRaw;
-    if (!S.meteoRaw) { try { const c = JSON.parse(lsGet('piscina-meteo') || 'null'); if (c) { S.meteoRaw = c.raw; S.meteoAt = c.at; S.meteoErr = false; } } catch {} }
+    if (!S.meteoRaw) { try { const c = JSON.parse(lsGet(meteoKey()) || 'null'); if (c) { S.meteoRaw = c.raw; S.meteoAt = c.at; S.meteoErr = false; } } catch {} }
   }
   costruisciMeteo(); markLoaded('meteo', { metadata: { fromCache: false } });
   renderHome(); fillAria(); renderOrHints();
 }
 function avviaMeteo() {
-  try { const c = JSON.parse(lsGet('piscina-meteo') || 'null'); if (c && Date.now() - new Date(c.at) < METEO_OGNI) { S.meteoRaw = c.raw; S.meteoAt = c.at; costruisciMeteo(); } } catch {}
+  try { const c = JSON.parse(lsGet(meteoKey()) || 'null'); if (c && Date.now() - new Date(c.at) < METEO_OGNI) { S.meteoRaw = c.raw; S.meteoAt = c.at; costruisciMeteo(); } } catch {}
   aggiornaMeteo();
   setInterval(aggiornaMeteo, METEO_OGNI);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && (!S.meteoAt || Date.now() - new Date(S.meteoAt) > METEO_OGNI)) aggiornaMeteo(); });
@@ -3186,8 +3336,11 @@ document.addEventListener('click', async ev => {
     case 'copia-link': { const url = location.origin + location.pathname; try { await navigator.clipboard.writeText(url); toast('Indirizzo copiato: ' + url); } catch { toast(url); } break; }
     case 'inv-del': {
       if (!armed(b)) return;
-      const { error } = await S.sb.from('utenti').delete().eq('email', id);
-      if (error) toast('Non riesco a rimuovere la persona.', 'bad'); else { toast('Persona rimossa: non può più entrare.'); caricaUtenti(); }
+      // chi è anche in altre piscine viene solo tolto da questa; altrimenti esce dall'elenco degli invitati
+      const u = (S.utenti || []).find(x => x.email === id), altre = piscineDi(id).filter(p => !S.piscina || p !== S.piscina.id);
+      const soloQui = !!(u && u.ruolo !== 'admin' && altre.length && S.piscina);
+      const { error } = soloQui ? await S.sb.from('utenti_piscine').delete().eq('email', id).eq('piscina_id', S.piscina.id) : await S.sb.from('utenti').delete().eq('email', id);
+      if (error) toast('Non riesco a rimuovere la persona.', 'bad'); else { toast(soloQui ? 'Persona tolta da questa piscina: resta nelle altre.' : 'Persona rimossa: non può più entrare.'); caricaUtenti(); }
       break;
     }
     case 'tes-full': {
@@ -3430,7 +3583,11 @@ $('#imp-form').addEventListener('submit', async ev => {
   if (c.phStopMin > c.phMin || c.phStopMax < c.phMax || c.clStopMin > c.clMin || c.clStopMax < c.clMax || c.ccStop < c.ccMax)
     return toast('I limiti per il bagno devono essere più larghi dei limiti di attenzione.', 'bad');
   if (S.cfgRaw.immagine) c.immagine = S.cfgRaw.immagine;
-  await guard(S.db.doc('impostazioni/piscina').set(c), 'Impostazioni salvate');
+  const ok = await guard(S.db.doc('impostazioni/piscina').set(c), 'Impostazioni salvate');
+  if (ok && S.piscina && S.piscina.nome !== c.nome) {
+    const { error } = await S.sb.from('piscine').update({ nome: c.nome }).eq('id', S.piscina.id);
+    if (!error) { S.piscina.nome = c.nome; const p = S.piscine.find(x => x.id === S.piscina.id); if (p) p.nome = c.nome; renderPiscine(); }
+  }
 });
 $('#imp-reset').addEventListener('click', () => {
   const D = DEFAULT_CFG; fillCfgForm({ ...S.cfg, phMin: D.phMin, phMax: D.phMax, clMin: D.clMin, clMax: D.clMax, ccMax: D.ccMax, taMin: D.taMin, taMax: D.taMax, phStopMin: D.phStopMin, phStopMax: D.phStopMax, clStopMin: D.clStopMin, clStopMax: D.clStopMax, ccStop: D.ccStop });
@@ -3468,7 +3625,7 @@ function subscribeStaff() {
   subAccessi();
 }
 /* ---------- archivio Supabase, con la stessa interfaccia usata dal resto del sito ---------- */
-function creaArchivio(sb) {
+function creaArchivio(sb, pid) {
   const cache = {}, carica = {}, ascolto = {};
   const errore = e => {
     const msg = (e && e.message) || '', c = (e && e.code) || '';
@@ -3478,7 +3635,7 @@ function creaArchivio(sb) {
   };
   const notifica = t => (ascolto[t] || new Set()).forEach(fn => { try { fn(); } catch (err) { console.error(err); } });
   async function caricaTabella(t) {
-    const { data, error } = await sb.from(t).select('id,dati');
+    const { data, error } = await sb.from(t).select('id,dati').eq('piscina_id', pid);
     if (error) throw errore(error);
     cache[t] = new Map(data.map(r => [r.id, r.dati]));
     notifica(t);
@@ -3488,8 +3645,10 @@ function creaArchivio(sb) {
     return carica[t];
   }
   sb.channel('archivio').on('postgres_changes', { event: '*', schema: 'public' }, p => {
-    if (p.table === 'utenti') { if (S.onUtenti) S.onUtenti(); return; }
+    if (p.table === 'utenti' || p.table === 'utenti_piscine' || p.table === 'piscine') { if (S.onUtenti) S.onUtenti(); return; }
     const t = p.table; if (!cache[t]) return;
+    const riga = p.eventType === 'DELETE' ? p.old : p.new;
+    if (!riga || riga.piscina_id !== pid) return;
     if (p.eventType === 'DELETE') cache[t].delete(p.old.id); else cache[t].set(p.new.id, p.new.dati);
     notifica(t);
   }).subscribe();
@@ -3510,14 +3669,14 @@ function creaArchivio(sb) {
       onSnapshot: (next, err) => ascolta(t, () => next(snap(id, cache[t].get(id))), err),
       async get() { await assicura(t); return snap(id, cache[t].get(id)); },
       async set(dati) {
-        const { error } = await sb.from(t).upsert({ id, dati });
+        const { error } = await sb.from(t).upsert({ piscina_id: pid, id, dati }, { onConflict: 'piscina_id,id' });
         if (error) throw errore(error);
         if (cache[t]) { cache[t].set(id, dati); notifica(t); }
       },
       async update(parz) {
         let base = cache[t] && cache[t].get(id);
         if (base === undefined) {
-          const { data, error } = await sb.from(t).select('dati').eq('id', id).maybeSingle();
+          const { data, error } = await sb.from(t).select('dati').eq('piscina_id', pid).eq('id', id).maybeSingle();
           if (error) throw errore(error);
           if (!data) throw { code: 'invalid_argument', message: 'Documento inesistente' };
           base = data.dati;
@@ -3525,7 +3684,7 @@ function creaArchivio(sb) {
         return ref.set({ ...base, ...parz });
       },
       async delete() {
-        const { data, error } = await sb.from(t).delete().eq('id', id).select('id');
+        const { data, error } = await sb.from(t).delete().eq('piscina_id', pid).eq('id', id).select('id');
         if (error) throw errore(error);
         if (!data || !data.length) { if (cache[t] && cache[t].has(id)) throw { code: 'invalid_argument', message: 'Eliminazione non consentita' }; return; }
         if (cache[t]) { cache[t].delete(id); notifica(t); }
@@ -3565,7 +3724,7 @@ function archivioImmagini(sb) {
   return {
     async upload(blob) {
       const ext = (blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
-      const path = `home/${uid()}.${ext}`;
+      const path = `${S.piscina ? S.piscina.id : 'comune'}/home/${uid()}.${ext}`;
       const { error } = await sb.storage.from('immagini').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
       if (error) throw { code: /quota|size/i.test(error.message) ? 'quota_exceeded' : 'unavailable', message: error.message };
       return { id: path, url: sb.storage.from('immagini').getPublicUrl(path).data.publicUrl };
@@ -3636,35 +3795,64 @@ $('#login-codice').addEventListener('submit', async ev => {
 /* ---------- persone invitate (amministratore) ---------- */
 async function caricaUtenti() {
   if (!isAdmin()) return;
-  const { data, error } = await S.sb.from('utenti').select('*').order('ruolo').order('email');
-  if (!error) { S.utenti = data; renderUtenti(); }
+  const [u, a, p] = await Promise.all([
+    S.sb.from('utenti').select('*').order('ruolo').order('email'),
+    S.sb.from('utenti_piscine').select('email,piscina_id'),
+    S.sb.from('piscine').select('*').order('creato').order('nome')]);
+  if (!u.error) S.utenti = u.data;
+  if (!a.error) S.assegn = a.data;
+  if (!p.error) S.piscine = p.data;
+  renderUtenti(); renderPiscine();
 }
+/* le piscine di una persona, e chi appartiene alla piscina scelta (gli amministratori le vedono tutte) */
+const piscineDi = email => S.assegn.filter(a => a.email === email).map(a => a.piscina_id);
+const nomePiscina = id => { const p = S.piscine.find(x => x.id === id); return p ? p.nome : id; };
+const inQuesta = u => u.ruolo === 'admin' || (S.piscina && S.assegn.some(a => a.email === u.email && a.piscina_id === S.piscina.id));
 function renderUtenti() {
   const box = $('#inv-list'); if (!box || !S.utenti) return;
+  if (S.piscina) $('#inv-pnome').textContent = S.piscina.nome;
   const q = norm($('#inv-q').value), fams = S.famiglie.slice().sort((a, b) => cmpNat(a.scala, b.scala) || cmpNat(a.interno, b.interno));
   const optFam = sel => '<option value="">Nessuna</option>' + fams.map(f => `<option value="${esc(f.id)}" ${f.id === sel ? 'selected' : ''}>${esc(unitLabel(f))} — ${esc(f.cognome)}</option>`).join('');
-  const lista = S.utenti.filter(u => !q || norm(u.email + ' ' + u.nome).includes(q));
-  const conta = r => S.utenti.filter(u => u.ruolo === r).length;
-  $('#inv-sum').textContent = `${S.utenti.length} persone: ${conta('condomino')} condomini, ${conta('operatore')} operatori, ${conta('admin')} amministratori`;
+  const nostri = S.utenti.filter(inQuesta);
+  const lista = nostri.filter(u => !q || norm(u.email + ' ' + u.nome).includes(q));
+  const conta = r => nostri.filter(u => u.ruolo === r).length;
+  $('#inv-sum').textContent = `${nostri.length} persone: ${conta('condomino')} condomini, ${conta('operatore')} operatori, ${conta('admin')} amministratori`;
   const famSel = $('#inv-fam'), cur = famSel.value; famSel.innerHTML = optFam(cur);
+  const dove = u => {
+    if (u.ruolo === 'admin') return '<div class="small muted">Tutte le piscine</div>';
+    const altre = piscineDi(u.email).filter(p => !S.piscina || p !== S.piscina.id);
+    return altre.length ? `<div class="small muted">Anche in: ${esc(altre.map(nomePiscina).join(', '))}</div>` : '';
+  };
   box.innerHTML = lista.length ? `<table><thead><tr><th>Email</th><th>Nome</th><th>Ruolo</th><th>Famiglia</th><th></th></tr></thead><tbody>${lista.map(u => {
     const io = u.email === S.utente.email;
-    return `<tr><td>${esc(u.email)}${io ? ' <span class="tag">Tu</span>' : ''}</td><td>${esc(u.nome || '—')}</td>
+    return `<tr><td>${esc(u.email)}${io ? ' <span class="tag">Tu</span>' : ''}${dove(u)}</td><td>${esc(u.nome || '—')}</td>
       <td><select data-utente="${esc(u.email)}" data-campo="ruolo" aria-label="Ruolo" style="width:auto;padding:6px 10px" ${io ? 'disabled' : ''}>${Object.entries(RUOLO_TXT).map(([k, v]) => `<option value="${k}" ${k === u.ruolo ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
       <td><select data-utente="${esc(u.email)}" data-campo="famiglia_id" aria-label="Famiglia" style="width:auto;max-width:240px;padding:6px 10px">${optFam(u.famiglia_id)}</select></td>
       <td>${io ? '' : `<button class="ghost sm danger" data-act="inv-del" data-id="${esc(u.email)}">Rimuovi</button>`}</td></tr>`; }).join('')}</tbody></table>`
-    : `<div class="empty">${S.utenti.length ? 'Nessuna persona corrisponde alla ricerca.' : 'Nessuna persona invitata.'}</div>`;
+    : `<div class="empty">${nostri.length ? 'Nessuna persona corrisponde alla ricerca.' : 'Nessuna persona invitata in questa piscina.'}</div>`;
 }
 $('#inv-form').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!S.piscina || !S.utenti) return;
   const emails = [...new Set($('#inv-email').value.split(/[\s,;]+/).map(e => e.trim().toLowerCase()).filter(Boolean))];
   const errate = emails.filter(e => !/^\S+@\S+\.\S+$/.test(e));
   if (!emails.length) return;
   if (errate.length) return toast('Indirizzi non validi: ' + errate.join(', '), 'bad');
-  const righe = emails.map(email => ({ email, nome: emails.length === 1 ? $('#inv-nome').value.trim() : '', ruolo: $('#inv-ruolo').value, famiglia_id: $('#inv-fam').value || null }));
-  const { error } = await S.sb.from('utenti').upsert(righe);
-  if (error) return toast('Invito non salvato: ' + (error.message || 'riprova.'), 'bad');
-  toast(emails.length === 1 ? 'Persona aggiunta. Mandale l\'indirizzo del sito.' : `${emails.length} persone aggiunte. Mandate loro l'indirizzo del sito.`);
+  const ruolo = $('#inv-ruolo').value, gia = new Map(S.utenti.map(u => [u.email, u]));
+  // le persone nuove si aggiungono all'elenco; chi c'è già (per esempio un operatore di un'altra piscina) conserva ruolo e nome
+  const nuove = emails.filter(e => !gia.has(e)).map(email => ({ email, nome: emails.length === 1 ? $('#inv-nome').value.trim() : '', ruolo, famiglia_id: $('#inv-fam').value || null }));
+  if (nuove.length) {
+    const { error } = await S.sb.from('utenti').insert(nuove);
+    if (error) return toast('Invito non salvato: ' + (error.message || 'riprova.'), 'bad');
+  }
+  const assegna = emails.filter(e => (gia.has(e) ? gia.get(e).ruolo : ruolo) !== 'admin').map(email => ({ email, piscina_id: S.piscina.id }));
+  if (assegna.length) {
+    const { error } = await S.sb.from('utenti_piscine').upsert(assegna, { onConflict: 'email,piscina_id', ignoreDuplicates: true });
+    if (error) return toast('Persone aggiunte, ma non collegate alla piscina: ' + (error.message || 'riprova.'), 'bad');
+  }
+  const giaN = emails.length - nuove.length;
+  toast(emails.length === 1 ? (giaN ? 'Persona già invitata: ora entra anche in questa piscina.' : 'Persona aggiunta. Mandale l\'indirizzo del sito.')
+    : `${emails.length} persone aggiunte${giaN ? ` (${giaN} erano già invitate)` : ''}. Mandate loro l'indirizzo del sito.`);
   $('#inv-email').value = ''; $('#inv-nome').value = '';
   caricaUtenti();
 });
@@ -3679,7 +3867,7 @@ $('#inv-q').addEventListener('input', renderUtenti);
 async function renderMieTessere() {
   const box = $('#home-tessere'); if (!box) return;
   if (!S.utente || !S.utente.famiglia_id) { box.hidden = true; return; }
-  const { data } = await S.sb.rpc('mia_famiglia');
+  const { data } = await S.sb.rpc('mia_famiglia', { p: S.piscina ? S.piscina.id : null });
   const f = data, membri = f && (f.membri || []).filter(m => m.codice);
   if (!f) { box.hidden = true; return; }
   box.hidden = false;
@@ -3733,6 +3921,214 @@ function chiudiScanner() {
   S.stream = null; $('#sc-video').srcObject = null; $('#scanner').hidden = true;
 }
 
+/* ---------- più piscine: home «Scegli la piscina», finestra della piscina, sezione Piscine ---------- */
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const ssSet = (k, v) => { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch {} };
+const luogoTxt = p => { const d = (p && p.dati) || {}; return [d.indirizzo, d.luogo].filter(Boolean).join(', '); };
+/* la scelta resta per la sessione: riaprendo l'app, amministratori e operatori ripartono dalla home iniziale */
+function entraIn(id, sez) { ssSet('piscina-scelta', id); history.replaceState(null, '', location.pathname + location.search + (sez || '')); location.reload(); }
+function cambiaPiscina() { ssSet('piscina-scelta', null); history.replaceState(null, '', location.pathname + location.search); location.reload(); }
+function apertaOra(b, now = new Date()) {
+  b = b || {}; const oggi = dayKey(now);
+  if (b.stato === 'chiusa' || (b.s1 && oggi < b.s1) || (b.s2 && oggi > b.s2) || (hasRiposo(b) && +b.riposo === now.getDay())) return false;
+  const m = now.getHours() * 60 + now.getMinutes();
+  return fasceDel(b, now).some(f => m >= f[0] && m < f[1]);
+}
+/* cose da controllare e bollino di una piscina, dal riepilogo del database */
+function valutaPiscina(r) {
+  const c = { ...DEFAULT_CFG, ...(r.cfg || {}) }, l = r.lettura, b = r.bacheca || {}, oggi = dayKey(), items = [], adm = isAdmin();
+  const aperta = apertaOra(b);
+  let sem = null, semTxt = 'Nessuna misura';
+  if (l) {
+    const e = { ph: phBand(l.ph, c), cl: clBand(l.cloro, c), cc: ccBand(l.cloroComb, c), ta: taBand(l.tAcqua, c) };
+    sem = worst(Object.values(e));
+    if (sem) semTxt = { ok: 'Acqua a posto', warn: 'Acqua fuori limite', bad: 'Niente bagno' }[sem];
+    if (sem === 'warn' || sem === 'bad') {
+      const fuori = [];
+      if (e.ph && e.ph !== 'ok') fuori.push('pH ' + fmt(l.ph, 1));
+      if (e.cl && e.cl !== 'ok') fuori.push('cloro libero ' + fmt(l.cloro, 2) + ' mg/l');
+      if (e.cc && e.cc !== 'ok') fuori.push('cloro combinato ' + fmt(l.cloroComb, 2) + ' mg/l');
+      if (e.ta && e.ta !== 'ok') fuori.push('acqua a ' + fmt(l.tAcqua, 1) + ' °C');
+      items.push({ l: sem, t: (sem === 'bad' ? 'Acqua da non usare: ' : 'Acqua fuori norma: ') + fuori.join(' · '), d: 'Ultima misura ' + fmtDT(l.ts), s: '#manutenzione', v: 'Manutenzione' });
+    }
+    const ore = (Date.now() - new Date(l.ts)) / 36e5;
+    if (aperta && ore > c.oreMax) items.push({ l: 'warn', t: `Nessuna misura dell'acqua da ${Math.floor(ore)} ore`, d: 'La piscina è aperta ora', s: '#manutenzione', v: 'Manutenzione' });
+  } else if (aperta) items.push({ l: 'warn', t: 'Nessuna misura dell\'acqua registrata', d: 'La piscina è aperta ora', s: '#manutenzione', v: 'Manutenzione' });
+  (r.guasti || []).slice().sort((x, y) => cmpNat(y.data, x.data)).forEach(g => items.push({ l: 'bad', t: 'Guasto aperto: ' + (g.testo || g.categoria || 'senza descrizione'), d: g.data ? 'Segnalato ' + fmtDT(g.data) : 'Segnalato', s: '#avvisi', v: 'Avvisi e guasti' }));
+  (r.interventi || []).filter(inRitardo).forEach(i => items.push({ l: 'warn', t: 'Intervento in ritardo: ' + (i.voce || 'senza titolo'), d: 'Previsto il ' + fmtD(i.data) + (i.ditta ? ' · ' + i.ditta : ''), s: '#straordinaria', v: 'Straordinaria' }));
+  if (!r.bacheca && !l) items.push({ l: 'warn', t: 'Piscina da configurare: mancano orari e misure dell\'acqua', d: 'Appena creata', s: adm ? '#info' : '#manutenzione', v: adm ? 'Info piscina' : 'Manutenzione' });
+  if (b.stato === 'chiusa') items.push({ l: 'info', t: 'Chiusa' + (b.motivo ? ': ' + b.motivo : ' fino a nuovo avviso'), d: 'Stato della piscina', s: adm ? '#info' : '#avvisi', v: adm ? 'Info piscina' : 'Avvisi' });
+  const pres = r.presenze && r.presenze.data === oggi ? (r.presenze.presenti || 0) : 0;
+  return { c, sem, semTxt, items, att: items.some(x => x.l !== 'info'), aperta, chiusa: b.stato === 'chiusa', pres, guasti: (r.guasti || []).length };
+}
+async function mostraScelta() {
+  $('#login').hidden = true; $('#app').hidden = true;
+  $('#scegli').hidden = false; document.body.classList.add('in-scelta');
+  const adm = isAdmin();
+  $('#sc-ciao').textContent = adm ? 'Amministratore' : 'Operatore';
+  $('#sc-chi').textContent = S.utente.nome || S.utente.email;
+  $('#sc-sub').textContent = adm ? 'Vedi tutte le piscine. Scegline una per entrare, oppure aggiungine una nuova.' : 'Queste sono le piscine che ti sono state assegnate. Scegline una per entrare.';
+  $('#sc-nota').textContent = adm
+    ? 'Dentro ogni piscina trovi le stesse sezioni: orari, regolamento, foto e persone invitate si cambiano da Info piscina e Impostazioni, piscina per piscina. Nome, città e operatori si cambiano da Piscine.'
+    : 'Dentro ogni piscina trovi le stesse sezioni. Per passare a un\'altra piscina usa «Cambia piscina» in alto a sinistra.';
+  if (adm) caricaUtenti();
+  await disegnaScelta();
+  setInterval(() => { if (!document.hidden) disegnaScelta(); }, 5 * 6e4);
+}
+async function disegnaScelta() {
+  const adm = isAdmin();
+  const { data, error } = await S.sb.rpc('riepilogo_piscine');
+  const righe = (error ? S.piscine : data || []).filter(r => adm || r.attiva !== false);
+  const V = new Map(righe.map(r => [r.id, valutaPiscina(r)])), attive = righe.filter(r => r.attiva !== false);
+  const tt = $('#sc-tot'); tt.hidden = !adm;
+  if (adm) tt.innerHTML = `<div><small>Piscine</small><b>${attive.length}</b></div><div><small>Aperte ora</small><b>${attive.filter(r => V.get(r.id).aperta).length}</b></div><div><small>Persone in vasca</small><b>${attive.reduce((t, r) => t + V.get(r.id).pres, 0)}</b></div><div><small>Piscine con attenzione</small><b>${attive.filter(r => V.get(r.id).att).length}</b></div>`;
+  const ord = { bad: 0, warn: 1, info: 2 }, items = [];
+  attive.forEach(r => V.get(r.id).items.forEach(x => items.push({ r, x })));
+  items.sort((a, b) => ord[a.x.l] - ord[b.x.l]);
+  const urg = items.filter(i => i.x.l !== 'info').length, box = $('#sc-ctrl');
+  box.className = 'sc-ctrl' + (urg ? '' : ' ok');
+  box.innerHTML = '<h3>Da controllare <span class="n">' + (urg ? urg + (urg === 1 ? ' cosa' : ' cose') : 'Tutto ok') + '</span></h3>'
+    + (error ? '<p class="vuoto">Non riesco a leggere lo stato delle piscine adesso. Puoi comunque sceglierne una qui sotto.</p>'
+      : items.length ? '<ul>' + items.map(i => `<li class="${i.x.l}"><button type="button" data-entra="${esc(i.r.id)}" data-sez="${esc(i.x.s)}"><span class="pt"></span><span class="tx">${esc(i.x.t)}<small>${esc(i.r.nome)} · ${esc(i.x.d)}</small></span><span class="v">${esc(i.x.v)} →</span></button></li>`).join('') + '</ul>'
+      : '<p class="vuoto">Nessun problema nelle tue piscine.</p>');
+  const grid = $('#sc-grid');
+  grid.innerHTML = (righe.length ? righe.map(r => {
+    const v = V.get(r.id), img = v.c.immagine && v.c.immagine.url, arch = r.attiva === false;
+    const foto = img ? `background-image:url('${esc(String(img).replace(/'/g, '%27'))}');background-position:${esc(v.c.immagine.pos || 'center')}` : '';
+    const st = v.aperta ? ['', 'Aperta'] : ['off', v.chiusa ? 'Chiusa' : 'Chiusa ora'];
+    return `<button type="button" class="sc-card${arch ? ' archiviata' : ''}" data-entra="${esc(r.id)}">`
+      + `<div class="sc-foto" style="${foto}"><span class="sc-stato ${st[0]} st"><span class="pt"></span>${st[1]}</span><span class="sc-bollo${v.att ? ' att' : ''}"><span class="pt"></span>${v.att ? 'Attenzione' : 'Tutto ok'}</span><span class="nm">${esc(r.nome)}</span></div>`
+      + `<div class="sc-txt"><span class="ind">${esc(luogoTxt(r) || 'Città non indicata')}</span>`
+      + `<div class="sc-row">${arch ? '<span class="sc-chip">Archiviata</span>' : ''}<span class="sc-chip ${v.sem || ''}">${v.sem ? '<span class="pt"></span>' : ''}${esc(v.semTxt)}</span><span class="sc-chip">${v.pres} / ${v.c.capienza} in vasca</span><span class="sc-chip" data-meteo="${esc(r.id)}" hidden></span>${v.guasti ? `<span class="sc-chip bad"><span class="pt"></span>${v.guasti} ${v.guasti === 1 ? 'guasto aperto' : 'guasti aperti'}</span>` : ''}</div>`
+      + '<span class="sc-entra">Entra →</span></div></button>';
+  }).join('') : (adm ? '' : '<div class="sc-vuoto">Non ti è ancora stata assegnata nessuna piscina: chiedi all\'amministratore.</div>'))
+    + (adm ? '<button type="button" class="sc-card sc-new" id="sc-nuova"><b>+</b>Aggiungi piscina</button>' : '');
+  meteoScelta(righe);
+}
+/* temperatura e cielo di ogni piscina, con una sola richiesta a Open-Meteo */
+async function meteoScelta(righe) {
+  const conCoord = righe.filter(r => r.dati && isNum(r.dati.lat) && isNum(r.dati.lon));
+  if (!conCoord.length) return;
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + conCoord.map(r => r.dati.lat).join(',') + '&longitude=' + conCoord.map(r => r.dati.lon).join(',')
+      + '&current=temperature_2m,weather_code,is_day&timezone=Europe%2FRome';
+    const res = await fetch(u); if (!res.ok) return;
+    let j = await res.json(); if (!Array.isArray(j)) j = [j];
+    conCoord.forEach((r, k) => {
+      const c = j[k] && j[k].current, el = $(`[data-meteo="${CSS.escape(r.id)}"]`); if (!c || !el) return;
+      el.textContent = Math.round(c.temperature_2m) + '° ' + meteoInfo(simboloDa(c.weather_code, c.is_day)).txt.toLowerCase(); el.hidden = false;
+    });
+  } catch {}
+}
+$('#scegli').addEventListener('click', ev => {
+  const c = ev.target.closest('[data-entra]'); if (c) { entraIn(c.dataset.entra, c.dataset.sez || ''); return; }
+  if (ev.target.closest('#sc-nuova')) apriPiscina(null);
+});
+
+/* finestra per creare o modificare una piscina (amministratore) */
+let mpEdit = null;
+function apriPiscina(id) {
+  if (!isAdmin()) return;
+  const p = mpEdit = id ? S.piscine.find(x => x.id === id) || null : null, d = (p && p.dati) || {};
+  $('#mp-titolo').textContent = p ? 'Modifica piscina' : 'Nuova piscina';
+  $('#mp-intro').hidden = !!p;
+  $('#mp-nome').value = p ? p.nome : ''; $('#mp-ind').value = d.indirizzo || ''; $('#mp-luogo').value = d.luogo || '';
+  $('#mp-luogo-ok').textContent = isNum(d.lat) ? `Meteo su ${d.luogo}${d.zona ? ' (' + d.zona + ')' : ''}` : '';
+  $('#mp-attiva-w').hidden = !p; $('#mp-attiva').checked = !p || p.attiva !== false;
+  $('#mp-salva').textContent = p ? 'Salva' : 'Crea ed entra';
+  const ops = (S.utenti || []).filter(u => u.ruolo === 'operatore');
+  $('#mp-ops').innerHTML = ops.length ? ops.map(u => `<label class="check"><input type="checkbox" value="${esc(u.email)}" ${p && piscineDi(u.email).includes(p.id) ? 'checked' : ''}> ${esc(u.nome || u.email)}${u.nome ? ` <span class="small muted">${esc(u.email)}</span>` : ''}</label>`).join('')
+    : '<span class="vuoto">Nessun operatore invitato per ora.</span>';
+  $('#mp-piscina').hidden = false; setTimeout(() => $('#mp-nome').focus(), 30);
+}
+const chiudiPiscina = () => { $('#mp-piscina').hidden = true; };
+$('#mp-annulla').addEventListener('click', chiudiPiscina);
+$('#mp-piscina').addEventListener('click', ev => { if (ev.target.id === 'mp-piscina') chiudiPiscina(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#mp-piscina').hidden) chiudiPiscina(); });
+$('#mp-luogo').addEventListener('input', () => { $('#mp-luogo-ok').textContent = ''; });
+async function trovaLuogo(nome) {
+  const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=it&format=json&name=' + encodeURIComponent(nome));
+  if (!r.ok) throw new Error('geo ' + r.status);
+  const j = await r.json(), x = j.results && j.results[0];
+  return x ? { luogo: x.name, lat: +(+x.latitude).toFixed(4), lon: +(+x.longitude).toFixed(4), zona: x.admin2 || x.admin1 || '' } : null;
+}
+$('#mp-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const btn = $('#mp-salva'); if (btn.disabled || !isAdmin()) return;
+  const nome = $('#mp-nome').value.trim(), luogo = $('#mp-luogo').value.trim(), p = mpEdit, d0 = (p && p.dati) || {};
+  if (!nome || !luogo) return;
+  btn.disabled = true;
+  try {
+    let geo = isNum(d0.lat) && norm(d0.luogo) === norm(luogo) ? { luogo: d0.luogo, lat: d0.lat, lon: d0.lon, zona: d0.zona || '' } : null;
+    if (!geo) {
+      try { geo = await trovaLuogo(luogo); } catch { return toast('Non riesco a cercare la città adesso: controlla la connessione e riprova.', 'bad'); }
+      if (!geo) { $('#mp-luogo-ok').textContent = 'Città non trovata: prova a scriverla in un altro modo.'; return toast('Città non trovata.', 'bad'); }
+    }
+    const dati = { ...d0, indirizzo: $('#mp-ind').value.trim(), ...geo };
+    const id = p ? p.id : (norm(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'piscina') + '-' + uid().replace(/-/g, '').slice(0, 6);
+    const riga = { nome, dati, attiva: p ? $('#mp-attiva').checked : true };
+    const { error } = p ? await S.sb.from('piscine').update(riga).eq('id', id) : await S.sb.from('piscine').insert({ id, ...riga });
+    if (error) return toast('Piscina non salvata: ' + (error.message || 'riprova.'), 'bad');
+    // il nome compare anche nella Home della piscina: lo teniamo uguale nelle sue impostazioni
+    const { data: imp } = await S.sb.from('impostazioni').select('dati').eq('piscina_id', id).eq('id', 'piscina').maybeSingle();
+    if (!imp || imp.dati.nome !== nome) await S.sb.from('impostazioni').upsert({ piscina_id: id, id: 'piscina', dati: { ...((imp && imp.dati) || {}), nome } }, { onConflict: 'piscina_id,id' });
+    const scelti = $$('#mp-ops input:checked').map(i => i.value), tutti = $$('#mp-ops input').map(i => i.value);
+    const prima = S.assegn.filter(a => a.piscina_id === id).map(a => a.email);
+    const metti = scelti.filter(e => !prima.includes(e)), togli = tutti.filter(e => !scelti.includes(e) && prima.includes(e));
+    let errOp = null;
+    if (metti.length) errOp = (await S.sb.from('utenti_piscine').insert(metti.map(email => ({ email, piscina_id: id })))).error || errOp;
+    if (togli.length) errOp = (await S.sb.from('utenti_piscine').delete().eq('piscina_id', id).in('email', togli)).error || errOp;
+    if (errOp) toast('Piscina salvata, ma gli operatori non sono stati aggiornati: riprova.', 'bad');
+    chiudiPiscina();
+    if (!p) { entraIn(id, '#info'); return; }
+    if (!errOp) toast('Piscina salvata');
+    if (S.piscina && S.piscina.id === id) { setTimeout(() => location.reload(), 600); return; }
+    await caricaUtenti();
+    if (!$('#scegli').hidden) disegnaScelta();
+  } finally { btn.disabled = false; }
+});
+
+/* sezione Piscine (amministratore) */
+function renderPiscine() {
+  const box = $('#pi-list'); if (!box || !isAdmin()) return;
+  const qui = id => S.piscina && S.piscina.id === id;
+  const opsDi = id => S.assegn.filter(a => a.piscina_id === id).map(a => (S.utenti || []).find(u => u.email === a.email)).filter(u => u && u.ruolo === 'operatore');
+  box.innerHTML = S.piscine.length ? S.piscine.map(p => {
+    const ops = opsDi(p.id);
+    return `<li><div class="pi-tx"><b>${esc(p.nome)}${qui(p.id) ? ' <span class="tag">Sei qui</span>' : ''}${p.attiva === false ? ' <span class="tag">Archiviata</span>' : ''}</b>
+      <small>${esc(luogoTxt(p) || 'Città non indicata')} · ${ops.length ? 'Operatori: ' + esc(ops.map(u => u.nome || u.email).join(', ')) : 'Nessun operatore'}</small></div>
+      <span class="pi-az"><button type="button" class="sm" data-pi="mod" data-id="${esc(p.id)}">Modifica</button>${qui(p.id) ? '' : `<button type="button" class="sm ghost" data-pi="entra" data-id="${esc(p.id)}">Entra</button>`}</span></li>`;
+  }).join('') : '<li class="empty">Nessuna piscina.</li>';
+  const ops = (S.utenti || []).filter(u => u.ruolo === 'operatore');
+  $('#pi-ops').innerHTML = ops.length && S.piscine.length ? `<table><thead><tr><th>Operatore</th>${S.piscine.map(p => `<th>${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>${ops.map(u => `<tr><td>${esc(u.nome || u.email)}${u.nome ? `<div class="small muted">${esc(u.email)}</div>` : ''}</td>${S.piscine.map(p => `<td><input type="checkbox" data-op="${esc(u.email)}" data-pid="${esc(p.id)}" aria-label="${esc((u.nome || u.email) + ' in ' + p.nome)}" ${piscineDi(u.email).includes(p.id) ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : '<div class="empty">Nessun operatore invitato. Invitalo da Impostazioni, dentro una piscina, con il ruolo Operatore.</div>';
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-pi], [data-act="pi-nuova"], [data-act="cambia-piscina"]'); if (!b) return;
+  if (b.dataset.act === 'cambia-piscina') return cambiaPiscina();
+  if (b.dataset.act === 'pi-nuova') return apriPiscina(null);
+  if (b.dataset.pi === 'mod') apriPiscina(b.dataset.id);
+  if (b.dataset.pi === 'entra') entraIn(b.dataset.id, '');
+});
+document.addEventListener('change', async ev => {
+  const c = ev.target.closest('input[data-op]'); if (!c || !isAdmin()) return;
+  const r = { email: c.dataset.op, piscina_id: c.dataset.pid };
+  const { error } = c.checked ? await S.sb.from('utenti_piscine').insert(r) : await S.sb.from('utenti_piscine').delete().eq('email', r.email).eq('piscina_id', r.piscina_id);
+  if (error) { c.checked = !c.checked; toast('Modifica non salvata.', 'bad'); } else { toast(c.checked ? 'Operatore assegnato alla piscina' : 'Operatore tolto dalla piscina'); caricaUtenti(); }
+});
+/* dentro la piscina: località sotto il nome, meteo della piscina e «Cambia piscina» */
+function impostaPiscina() {
+  const p = S.piscina, d = p.dati || {};
+  if (isNum(d.lat) && isNum(d.lon)) { METEO.lat = +d.lat; METEO.lon = +d.lon; METEO.luogo = d.luogo || METEO.luogo; }
+  const sub = $('.side-brand .sub'); if (sub) sub.textContent = luogoTxt(p) || 'Il sito della piscina';
+  const altre = S.piscine.filter(x => x.attiva !== false || isAdmin()).length > 1;
+  if (isStaff() && (altre || isAdmin())) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cambia-piscina'; b.dataset.act = 'cambia-piscina';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>Cambia piscina';
+    $('.side-brand > div').appendChild(b);
+  }
+}
+
 async function boot() {
   applicaTema(); setInterval(() => { applicaTema(); aggiornaCielo(); }, 60000);
   $('#or-prod').innerHTML = prodRow();
@@ -3761,10 +4157,20 @@ async function boot() {
   if (ue) { mostraLogin('email'); loginMsg('Non riesco a verificare il tuo accesso. Dettaglio: ' + (ue.message || ue.code || 'errore sconosciuto'), true); return; }
   if (!ut) { mostraLogin('no', email); return; }
   S.utente = ut; S.role = RUOLI[ut.ruolo] || 'viewer'; S.roleSure = true;
+  S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') location.reload(); });
+  // le piscine che questa persona vede (le regole di accesso del database decidono quali)
+  const { data: pis, error: pe } = await S.sb.from('piscine').select('*').order('creato').order('nome');
+  if (pe) { mostraLogin('email'); loginMsg('L\'archivio non è ancora pronto per più piscine: va eseguito supabase/multi-piscina.sql. Dettaglio: ' + (pe.message || pe.code || 'errore sconosciuto'), true); return; }
+  S.piscine = pis || [];
+  const visibili = isAdmin() ? S.piscine : S.piscine.filter(p => p.attiva !== false);
+  if (!visibili.length && !isAdmin()) { mostraLogin('no', email); return; }
+  // i condomini entrano dritti nella loro piscina; amministratori e operatori scelgono dalla home iniziale
+  S.piscina = !isStaff() ? visibili[0] : visibili.find(p => p.id === ssGet('piscina-scelta')) || null;
+  if (!S.piscina) { applyRole(); mostraScelta(); return; }
+  impostaPiscina();
   $('#login').hidden = true; $('#app').hidden = false;
   $('#user-lbl').textContent = ut.nome || email;
-  S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') location.reload(); });
-  const db = S.db = creaArchivio(S.sb);
+  const db = S.db = creaArchivio(S.sb, S.piscina.id);
   if (isAdmin()) { S.assets = archivioImmagini(S.sb); S.onUtenti = caricaUtenti; caricaUtenti(); }
   applyRole();
   S.need = ['letture', 'cfg', 'pres', 'bacheca', 'regole', 'avvisi', 'meteo', 'info'];

@@ -1,5 +1,7 @@
 -- Piscina condominiale: turni e mansioni dei bagnini, acquisti riservati agli amministratori.
 -- BOZZA DA RIVEDERE: non è ancora stata eseguita su Supabase.
+-- ATTENZIONE: se nel progetto è già stato eseguito multi-piscina.sql, dopo questo file
+-- va rieseguito anche multi-piscina.sql, che rimette le regole di accesso per piscina.
 -- Quando il sito userà le nuove sezioni, si esegue una volta nel SQL Editor del progetto,
 -- dopo schema.sql. Ripeterla non fa danni.
 --
