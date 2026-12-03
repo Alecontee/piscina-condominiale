@@ -1279,6 +1279,28 @@ body.in-scelta { overflow: hidden; }
 .cambia-piscina:hover { background: rgba(255,255,255,.12); }
 .cambia-piscina svg { width: 14px; height: 14px; }
 body.in-scelta #popup, body.in-scelta .toast { display: none !important; }
+
+.sc-ctrl { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px 6px; margin-bottom: 18px; }
+.sc-ctrl h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sc-ctrl h3 .n { font-family: var(--font-body, inherit); font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); }
+.sc-ctrl.ok h3 .n { background: var(--ok-soft); color: var(--ok); }
+.sc-ctrl ul { list-style: none; margin: 0; padding: 0; }
+.sc-ctrl li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 2px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; min-height: 0; }
+.sc-ctrl li:first-child button { border-top: 0; }
+.sc-ctrl li button:hover .v { text-decoration: underline; }
+.sc-ctrl .pt { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--sem-warn, #e0a21a); }
+.sc-ctrl .bad .pt { background: var(--sem-bad, #e0493b); }
+.sc-ctrl .info .pt { background: #8793a1; }
+.sc-ctrl .tx { flex: 1; min-width: 0; font-size: .92rem; }
+.sc-ctrl .tx small { display: block; color: var(--muted); font-size: .78rem; }
+.sc-ctrl .v { flex: none; font-size: .82rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.sc-ctrl .vuoto { padding: 6px 0 10px; color: var(--muted); font-size: .9rem; }
+.sc-bollo { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; background: #e3efe8; color: #1f6b48; }
+.sc-bollo.att { background: #f6ecd8; color: #8a5a00; }
+.sc-bollo .pt { width: 8px; height: 8px; border-radius: 50%; background: #2fa86b; }
+.sc-bollo.att .pt { background: #e0a21a; }
+@media (max-width: 560px) { .sc-ctrl .v { display: none; } }
+.sc-ctrl li button, .sc-ctrl .tx { white-space: normal; overflow-wrap: anywhere; } .sc-ctrl li button { height: auto; }
 </style>
 </head>
 <body>
@@ -1293,6 +1315,7 @@ body.in-scelta #popup, body.in-scelta .toast { display: none !important; }
   </div></div>
   <div class="sc-body">
     <div class="sc-tot" id="sc-tot" hidden></div>
+    <div class="sc-ctrl" id="sc-ctrl"></div>
     <div class="sc-grid" id="sc-grid"></div>
     <p class="sc-nota" id="sc-nota"></p>
   </div>
@@ -1315,6 +1338,8 @@ body.in-scelta #popup, body.in-scelta .toast { display: none !important; }
   <ul>
     <li><b>Amministratore e operatore</b>: dopo l'accesso vedono la home iniziale con le loro piscine e ne scelgono una. L'amministratore vede tutte le piscine e può aggiungerne di nuove; l'operatore solo quelle a cui è assegnato.</li>
     <li><b>Condomino</b>: entra direttamente nella sua piscina, senza scelta.</li>
+    <li><b>Come accede un operatore</b>: l'amministratore lo invita con la sua email e gli assegna una o più piscine. L'operatore entra con il codice via email, come oggi, e vede solo le piscine assegnate. Sceglie dalla home iniziale quella in cui lavora quel giorno (misure dell'acqua, ingressi, guasti), oppure tocca una riga di «Da controllare» ed entra direttamente nella piscina e nella sezione giusta.</li>
+    <li><b>Da controllare</b>: prima di scegliere la piscina, amministratore e operatore vedono le cose urgenti di tutte le loro piscine: acqua fuori norma, guasti aperti, interventi in ritardo, piscine da configurare. Ogni piscina ha anche un bollino «Tutto ok» o «Attenzione».</li>
     <li><b>Dentro la piscina tutto resta com'è oggi</b>: stesse sezioni, stessi menu, stessa grafica. Ingressi, manutenzione, avvisi e guasti, bagnini, condomini, acquisti e impostazioni riguardano solo la piscina scelta.</li>
     <li>Meteo, orari, regolamento, foto e limiti dell'acqua sono diversi per ogni piscina.</li>
     <li>Per cambiare piscina c'è «Cambia piscina» sotto il nome, in alto a sinistra.</li>
@@ -1980,7 +2005,7 @@ alter table public.letture add column piscina_id text references public.piscine(
     [{ id: 'v1', dati: { tipo: 'importante', data: ago(48), testo: 'Piscina chiusa per la riverniciatura del bordo vasca.', scadenza: dPlus(10) } }]
   ][t] || [];
   var INT = [
-    [{ id: 'i1', dati: { voce: 'Sostituzione pompa di ricircolo', data: dPlus(3), categoria: 'Filtrazione', stato: 'da_fare', ditta: 'Idrotecnica Srl', costo: 1250, descrizione: 'Preventivo approvato' } }],
+    [{ id: 'i1', dati: { voce: 'Sostituzione pompa di ricircolo', data: dPlus(-2), categoria: 'Filtrazione', stato: 'da_fare', ditta: 'Idrotecnica Srl', costo: 1250, descrizione: 'Preventivo approvato' } }],
     [{ id: 'i1', dati: { voce: 'Pulizia filtri a sabbia', data: oggi, categoria: 'Filtrazione', stato: 'in_corso', ditta: 'AcquaPiù', costo: 380, descrizione: '' } }, { id: 'i2', dati: { voce: 'Riparazione cancello', data: dPlus(2), categoria: 'Recinzione', stato: 'da_fare', ditta: 'Fabbro Riva', costo: 0, descrizione: 'In attesa di preventivo' } }],
     [{ id: 'i1', dati: { voce: 'Riverniciatura bordo vasca', data: dPlus(6), categoria: 'Struttura', stato: 'in_corso', ditta: 'Edil Tigli', costo: 2100, descrizione: '' } }]
   ][t] || [];
@@ -4115,6 +4140,14 @@ boot();
     { sem: 'warn', semTxt: 'Cloro basso', pres: 3, cap: 25, guasti: 1, meteo: '25° nuvoloso' },
     { sem: 'bad', semTxt: 'Chiusa per lavori', pres: 0, cap: 30, guasti: 0, meteo: '23° pioggia' }
   ];
+  var CTRL = [
+    [{ l: 'warn', t: 'Intervento in ritardo: sostituzione pompa di ricircolo', d: 'Previsto 2 giorni fa · Idrotecnica Srl', s: '#straordinaria', v: 'Straordinaria' }],
+    [{ l: 'bad', t: 'Cloro libero basso: 0,35 mg/l (minimo 0,5)', d: 'Ultima misura stamattina', s: '#manutenzione', v: 'Manutenzione' },
+     { l: 'bad', t: 'Guasto aperto: il cancello d\'ingresso si chiude male', d: 'Segnalato oggi', s: '#avvisi', v: 'Avvisi e guasti' }],
+    [{ l: 'info', t: 'Chiusa per la riverniciatura del bordo vasca', d: 'Lavori in corso · Edil Tigli', s: '#straordinaria', v: 'Straordinaria' }]
+  ];
+  var ctrl = function (p) { return CTRL[p.tono] || [{ l: 'warn', t: 'Piscina da configurare: mancano orari e misure dell\'acqua', d: 'Appena creata', s: '#info', v: 'Info piscina' }]; };
+  var entra = function (id, sez) { St.piscina = id; salva(); if (sez) location.hash = sez; location.reload(); };
   var sum = function (p) { return SUM[p.tono] || { sem: 'warn', semTxt: 'Da configurare', pres: 0, cap: 30, guasti: 0, meteo: '—' }; };
 
   var sc = $('#scegli');
@@ -4128,12 +4161,20 @@ boot();
     if (admin) {
       var tot = MP.piscine.reduce(function (a, p) { var s = sum(p); a.aperte += p.stato === 'aperta' ? 1 : 0; a.pres += s.pres; a.guasti += s.guasti; a.ctrl += s.sem !== 'ok' ? 1 : 0; return a; }, { aperte: 0, pres: 0, guasti: 0, ctrl: 0 });
       var tt = $('#sc-tot'); tt.hidden = false;
-      tt.innerHTML = '<div><small>Piscine</small><b>' + MP.piscine.length + '</b></div><div><small>Aperte ora</small><b>' + tot.aperte + '</b></div><div><small>Persone in vasca</small><b>' + tot.pres + '</b></div><div><small>Da controllare</small><b>' + tot.ctrl + '</b></div>';
+      tt.innerHTML = '<div><small>Piscine</small><b>' + MP.piscine.length + '</b></div><div><small>Aperte ora</small><b>' + tot.aperte + '</b></div><div><small>Persone in vasca</small><b>' + tot.pres + '</b></div><div><small>Piscine con attenzione</small><b>' + MP.piscine.filter(function (p) { return ctrl(p).some(function (x) { return x.l !== 'info'; }); }).length + '</b></div>';
     }
+    var items = []; MP.mie.forEach(function (p) { ctrl(p).forEach(function (x) { items.push({ p: p, x: x }); }); });
+    items.sort(function (a, b) { var o = { bad: 0, warn: 1, info: 2 }; return o[a.x.l] - o[b.x.l]; });
+    var urg = items.filter(function (i) { return i.x.l !== 'info'; }).length, box = $('#sc-ctrl');
+    box.className = 'sc-ctrl' + (urg ? '' : ' ok');
+    box.innerHTML = '<h3>Da controllare <span class="n">' + (urg ? urg + (urg === 1 ? ' cosa' : ' cose') : 'Tutto ok') + '</span></h3>'
+      + (items.length ? '<ul>' + items.map(function (i) {
+        return '<li class="' + i.x.l + '"><button type="button" data-entra="' + esc(i.p.id) + '" data-sez="' + i.x.s + '"><span class="pt"></span><span class="tx">' + esc(i.x.t) + '<small>' + esc(i.p.nome) + ' · ' + esc(i.x.d) + '</small></span><span class="v">' + esc(i.x.v) + ' →</span></button></li>';
+      }).join('') + '</ul>' : '<p class="vuoto">Nessun problema nelle tue piscine.</p>');
     $('#sc-grid').innerHTML = MP.mie.map(function (p) {
       var s = sum(p), foto = p.tono >= 0 ? 'background-image:url(' + MP.IMG + ');background-position:' + ['center', 'top', 'bottom'][p.tono] + (p.tono ? ';filter:saturate(' + (p.tono === 1 ? .6 : .3) + ')' : '') : '';
       return '<button type="button" class="sc-card" data-entra="' + esc(p.id) + '">'
-        + '<div class="sc-foto" style="' + foto + '"><span class="sc-stato ' + (p.stato === 'aperta' ? '' : 'off') + ' st"><span class="pt"></span>' + (p.stato === 'aperta' ? 'Aperta' : 'Chiusa') + '</span><span class="nm">' + esc(p.nome) + '</span></div>'
+        + '<div class="sc-foto" style="' + foto + '"><span class="sc-stato ' + (p.stato === 'aperta' ? '' : 'off') + ' st"><span class="pt"></span>' + (p.stato === 'aperta' ? 'Aperta' : 'Chiusa') + '</span>' + (function () { var att = ctrl(p).some(function (x) { return x.l !== 'info'; }); return '<span class="sc-bollo' + (att ? ' att' : '') + '"><span class="pt"></span>' + (att ? 'Attenzione' : 'Tutto ok') + '</span>'; })() + '<span class="nm">' + esc(p.nome) + '</span></div>'
         + '<div class="sc-txt"><span class="ind">' + esc(p.indirizzo || '') + (p.indirizzo ? ', ' : '') + esc(p.luogo) + '</span>'
         + '<div class="sc-row"><span class="sc-chip ' + s.sem + '"><span class="pt"></span>' + esc(s.semTxt) + '</span><span class="sc-chip">' + s.pres + ' / ' + s.cap + ' in vasca</span>' + (s.meteo !== '—' ? '<span class="sc-chip">' + esc(s.meteo) + '</span>' : '') + (s.guasti ? '<span class="sc-chip bad"><span class="pt"></span>' + s.guasti + ' guasto aperto</span>' : '') + '</div>'
         + '<span class="sc-entra">Entra →</span></div></button>';
@@ -4142,7 +4183,7 @@ boot();
       ? 'Dentro ogni piscina trovi il sito di oggi, con le stesse sezioni: orari, regolamento, foto e persone invitate si cambiano da Info piscina e Impostazioni, piscina per piscina.'
       : 'Dentro ogni piscina trovi il sito di oggi, con le stesse sezioni. Per passare all\'altra piscina usa «Cambia piscina» in alto a sinistra.';
     sc.addEventListener('click', function (e) {
-      var c = e.target.closest('[data-entra]'); if (c) { St.piscina = c.dataset.entra; vai(); return; }
+      var c = e.target.closest('[data-entra]'); if (c) { entra(c.dataset.entra, c.dataset.sez || ''); return; }
       if (e.target.closest('#sc-nuova')) apriNuova();
     });
   }
