@@ -1,5 +1,7 @@
 -- Piscina condominiale: archivio, regole di accesso e funzioni.
 -- Si esegue una volta nel progetto Supabase (SQL Editor). Ripeterlo non fa danni.
+-- ATTENZIONE: se nel progetto è già stato eseguito multi-piscina.sql, dopo questo file
+-- va rieseguito anche multi-piscina.sql, che rimette le regole di accesso per piscina.
 
 -- ---------------------------------------------------------------------------
 -- Persone invitate e ruoli
